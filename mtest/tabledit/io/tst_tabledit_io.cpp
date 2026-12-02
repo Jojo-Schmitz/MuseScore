@@ -37,6 +37,7 @@ private slots:
       void tefBass() { tefReadTest("bass"); }
       void tefChord_C_D() { tefReadTest("chord_C_D"); }
       void tefCmaj_alternatives() { tefReadTest("cmaj_alternatives"); }
+      void tefDynamic() { tefReadTest("dynamic"); }
       void tefGrace_1() { tefReadTest("grace_1"); }
       void tefGuitar() { tefReadTest("guitar"); }
       void tefGuitar_1_string() { tefReadTest("guitar_1_string"); }
