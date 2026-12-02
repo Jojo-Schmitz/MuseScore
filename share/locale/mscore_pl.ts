@@ -14134,7 +14134,7 @@ przed zamknięciem?</translation>
     <message>
         <location filename="../../mscore/file.cpp" line="297"/>
         <source>TablEdit Files (experimental)</source>
-        <translation type="unfinished">Pliki TablEdit (eksperymentalnie)</translation>
+        <translation>Pliki TablEdit (eksperymentalnie)</translation>
     </message>
     <message>
         <location filename="../../mscore/file.cpp" line="298"/>
