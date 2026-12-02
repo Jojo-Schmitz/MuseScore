@@ -14050,7 +14050,7 @@ before closing?</source>
     </message>
     <message>
         <location filename="../../mscore/file.cpp" line="286"/>
-        <location filename="../../mscore/file.cpp" line="2578"/>
+        <location filename="../../mscore/file.cpp" line="2580"/>
         <source>All Supported Files</source>
         <translation>지원하는 모든 파일</translation>
     </message>
@@ -14106,243 +14106,248 @@ before closing?</source>
     </message>
     <message>
         <location filename="../../mscore/file.cpp" line="297"/>
+        <source>TablEdit Files (experimental)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../mscore/file.cpp" line="298"/>
         <source>MuseScore Backup Files</source>
         <translation>MuseScore 백업 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="314"/>
+        <location filename="../../mscore/file.cpp" line="315"/>
         <source>Optical Music Recognition</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="332"/>
+        <location filename="../../mscore/file.cpp" line="333"/>
         <source>Load Score</source>
         <translation>악보 불러오기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="531"/>
-        <location filename="../../mscore/file.cpp" line="2448"/>
-        <location filename="../../mscore/file.cpp" line="2526"/>
+        <location filename="../../mscore/file.cpp" line="532"/>
+        <location filename="../../mscore/file.cpp" line="2450"/>
+        <location filename="../../mscore/file.cpp" line="2528"/>
         <source>MuseScore 3 File</source>
         <translation>MuscScore 3 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="532"/>
-        <location filename="../../mscore/file.cpp" line="2449"/>
-        <location filename="../../mscore/file.cpp" line="2527"/>
+        <location filename="../../mscore/file.cpp" line="533"/>
+        <location filename="../../mscore/file.cpp" line="2451"/>
+        <location filename="../../mscore/file.cpp" line="2529"/>
         <source>Uncompressed MuseScore 3 File</source>
         <translation>비압축 MuseScore 3 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="546"/>
+        <location filename="../../mscore/file.cpp" line="547"/>
         <source>Music Recognition MuseScore 3 File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="559"/>
+        <location filename="../../mscore/file.cpp" line="560"/>
         <source>Save Score</source>
         <translation>악보 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="567"/>
-        <location filename="../../mscore/file.cpp" line="574"/>
+        <location filename="../../mscore/file.cpp" line="568"/>
+        <location filename="../../mscore/file.cpp" line="575"/>
         <source>Save File</source>
         <translation>파일 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="601"/>
+        <location filename="../../mscore/file.cpp" line="602"/>
         <source>Untitled</source>
         <translation>제목 없음</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1241"/>
-        <location filename="../../mscore/file.cpp" line="1268"/>
+        <location filename="../../mscore/file.cpp" line="1242"/>
+        <location filename="../../mscore/file.cpp" line="1269"/>
         <location filename="../../mscore/musescore.cpp" line="7307"/>
         <source>Load Style</source>
         <translation>스타일 로드하기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1243"/>
+        <location filename="../../mscore/file.cpp" line="1244"/>
         <source>MuseScore Styles</source>
         <translation>MuseScore 스타일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1248"/>
-        <location filename="../../mscore/file.cpp" line="1285"/>
-        <location filename="../../mscore/file.cpp" line="1368"/>
+        <location filename="../../mscore/file.cpp" line="1249"/>
+        <location filename="../../mscore/file.cpp" line="1286"/>
+        <location filename="../../mscore/file.cpp" line="1369"/>
         <location filename="../../mscore/musescore.cpp" line="7298"/>
         <source>Save Style</source>
         <translation>스타일 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1250"/>
-        <location filename="../../mscore/file.cpp" line="1269"/>
-        <location filename="../../mscore/file.cpp" line="1286"/>
+        <location filename="../../mscore/file.cpp" line="1251"/>
+        <location filename="../../mscore/file.cpp" line="1270"/>
+        <location filename="../../mscore/file.cpp" line="1287"/>
         <source>MuseScore Style File</source>
         <translation>MuseScore 스타일 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1310"/>
+        <location filename="../../mscore/file.cpp" line="1311"/>
         <source>Chord Symbols Style File</source>
         <translation>화음 기호 스타일 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1321"/>
-        <location filename="../../mscore/file.cpp" line="1349"/>
+        <location filename="../../mscore/file.cpp" line="1322"/>
+        <location filename="../../mscore/file.cpp" line="1350"/>
         <source>Load Chord Symbols Style</source>
         <translation>화음 기호 스타일 불러오기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1328"/>
+        <location filename="../../mscore/file.cpp" line="1329"/>
         <source>Save Chord Symbols Style</source>
         <translation>화음 기호 스타일 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1392"/>
+        <location filename="../../mscore/file.cpp" line="1393"/>
         <source>PDF Scan File</source>
         <translation>PDF 스캔 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1397"/>
-        <location filename="../../mscore/file.cpp" line="1408"/>
+        <location filename="../../mscore/file.cpp" line="1398"/>
+        <location filename="../../mscore/file.cpp" line="1409"/>
         <source>Choose PDF Scan</source>
         <translation>PDF 스캔 선택</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1438"/>
+        <location filename="../../mscore/file.cpp" line="1439"/>
         <source>Ogg Audio File</source>
         <translation>Ogg 오디오 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1443"/>
+        <location filename="../../mscore/file.cpp" line="1444"/>
         <source>Choose Audio File</source>
         <translation>오디오 파일 선택</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1454"/>
+        <location filename="../../mscore/file.cpp" line="1455"/>
         <source>Choose Ogg Audio File</source>
         <translation>Ogg 오디오 파일 선택</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1484"/>
+        <location filename="../../mscore/file.cpp" line="1485"/>
         <source>Save Image</source>
         <translation>이미지 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1576"/>
+        <location filename="../../mscore/file.cpp" line="1577"/>
         <source>Load Palette</source>
         <translation>팔레트 불러오기 </translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1577"/>
-        <location filename="../../mscore/file.cpp" line="1581"/>
+        <location filename="../../mscore/file.cpp" line="1578"/>
+        <location filename="../../mscore/file.cpp" line="1582"/>
         <source>MuseScore Palette</source>
         <translation>MuseScore 팔레트</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1580"/>
+        <location filename="../../mscore/file.cpp" line="1581"/>
         <source>Save Palette</source>
         <translation>팔레트 저장 </translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1657"/>
+        <location filename="../../mscore/file.cpp" line="1658"/>
         <source>Load Plugin</source>
         <translation>플러그인 불러오기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1658"/>
+        <location filename="../../mscore/file.cpp" line="1659"/>
         <source>MuseScore Plugin</source>
         <translation>MuseScore 플러그인</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1661"/>
-        <location filename="../../mscore/file.cpp" line="1711"/>
+        <location filename="../../mscore/file.cpp" line="1662"/>
+        <location filename="../../mscore/file.cpp" line="1712"/>
         <source>Save Plugin</source>
         <translation>플러그인 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1662"/>
+        <location filename="../../mscore/file.cpp" line="1663"/>
         <source>MuseScore Plugin File</source>
         <translation>MuseScore 플러그인 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1740"/>
+        <location filename="../../mscore/file.cpp" line="1741"/>
         <source>Load Drumset</source>
         <translation>드럼셋 불러오기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1741"/>
+        <location filename="../../mscore/file.cpp" line="1742"/>
         <source>MuseScore Drumset</source>
         <translation>MuseScore 드럼셋</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1744"/>
+        <location filename="../../mscore/file.cpp" line="1745"/>
         <source>Save Drumset</source>
         <translation>드럼셋 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1745"/>
+        <location filename="../../mscore/file.cpp" line="1746"/>
         <source>MuseScore Drumset File</source>
         <translation>MuseScore 드럼셋 파일</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2582"/>
+        <location filename="../../mscore/file.cpp" line="2584"/>
         <source>Bitmap</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2583"/>
+        <location filename="../../mscore/file.cpp" line="2585"/>
         <source>TIFF</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3507"/>
+        <location filename="../../mscore/file.cpp" line="3509"/>
         <source>Error: Saving scores online is disabled in this unstable prerelease version of MuseScore.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3516"/>
+        <location filename="../../mscore/file.cpp" line="3518"/>
         <source>Error: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3535"/>
+        <location filename="../../mscore/file.cpp" line="3537"/>
         <source>Error: &apos;%1&apos; tag missing or malformed in %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3541"/>
+        <location filename="../../mscore/file.cpp" line="3543"/>
         <source>Error: You are not the owner of the online score for %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3562"/>
+        <location filename="../../mscore/file.cpp" line="3564"/>
         <source>Uploaded score</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2581"/>
+        <location filename="../../mscore/file.cpp" line="2583"/>
         <source>PNG Bitmap Graphic</source>
         <translation>PNG 비트맵 그래픽</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2579"/>
+        <location filename="../../mscore/file.cpp" line="2581"/>
         <source>Scalable Vector Graphics</source>
         <translation>스케일러블 벡터 그래픽스</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2508"/>
-        <location filename="../../mscore/file.cpp" line="2554"/>
+        <location filename="../../mscore/file.cpp" line="2510"/>
+        <location filename="../../mscore/file.cpp" line="2556"/>
         <source>Cannot determine file type</source>
         <translation>파일 형식을 식별할 수 없음</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2894"/>
+        <location filename="../../mscore/file.cpp" line="2896"/>
         <source>Confirm Replace</source>
         <translation>바꾸기 확인</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2895"/>
+        <location filename="../../mscore/file.cpp" line="2897"/>
         <source>&quot;%1&quot; already exists.
 Do you want to replace it?
 </source>
@@ -14351,82 +14356,82 @@ Do you want to replace it?
 </translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2897"/>
+        <location filename="../../mscore/file.cpp" line="2899"/>
         <source>Replace</source>
         <translation>바꾸기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2898"/>
+        <location filename="../../mscore/file.cpp" line="2900"/>
         <source>Skip</source>
         <translation>건너뛰기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2899"/>
+        <location filename="../../mscore/file.cpp" line="2901"/>
         <source>Replace All</source>
         <translation>모두 바꾸기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2900"/>
+        <location filename="../../mscore/file.cpp" line="2902"/>
         <source>Skip All</source>
         <translation>모두 건너뛰기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1943"/>
-        <location filename="../../mscore/file.cpp" line="2451"/>
-        <location filename="../../mscore/file.cpp" line="2508"/>
+        <location filename="../../mscore/file.cpp" line="1944"/>
+        <location filename="../../mscore/file.cpp" line="2453"/>
+        <location filename="../../mscore/file.cpp" line="2510"/>
         <source>Save As</source>
         <translation>다른 이름으로 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2024"/>
+        <location filename="../../mscore/file.cpp" line="2025"/>
         <source>MuseScore:</source>
         <translation>MuseScore:</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2024"/>
+        <location filename="../../mscore/file.cpp" line="2025"/>
         <source>Cannot write into %1</source>
         <translation>%1 파일에 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2450"/>
+        <location filename="../../mscore/file.cpp" line="2452"/>
         <source>Save a Copy</source>
         <translation>사본 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2522"/>
-        <location filename="../../mscore/file.cpp" line="2528"/>
-        <location filename="../../mscore/file.cpp" line="2554"/>
+        <location filename="../../mscore/file.cpp" line="2524"/>
+        <location filename="../../mscore/file.cpp" line="2530"/>
+        <location filename="../../mscore/file.cpp" line="2556"/>
         <source>Save Selection</source>
         <translation>선택 내용 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2522"/>
+        <location filename="../../mscore/file.cpp" line="2524"/>
         <source>Please select one or more measures</source>
         <translation>하나 이상의 마디를 선택하십시오</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2563"/>
+        <location filename="../../mscore/file.cpp" line="2565"/>
         <source>Save Selected</source>
         <translation>선택된것 저장</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2576"/>
+        <location filename="../../mscore/file.cpp" line="2578"/>
         <source>Insert Image</source>
         <translation>이미지 삽입</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2580"/>
+        <location filename="../../mscore/file.cpp" line="2582"/>
         <source>JPEG</source>
         <translation>JPEG</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2836"/>
+        <location filename="../../mscore/file.cpp" line="2838"/>
         <source>Images</source>
         <translation>이미지</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2584"/>
-        <location filename="../../mscore/file.cpp" line="2836"/>
+        <location filename="../../mscore/file.cpp" line="2586"/>
+        <location filename="../../mscore/file.cpp" line="2838"/>
         <source>All</source>
         <translation>모두</translation>
     </message>
@@ -21512,27 +21517,27 @@ Visit the %1MuseScore website%2 to obtain the latest version.</source>
         <translation>읽기 오류</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="359"/>
+        <location filename="../../mscore/file.cpp" line="360"/>
         <source>MuseScore</source>
         <translation>MuseScore</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="360"/>
+        <location filename="../../mscore/file.cpp" line="361"/>
         <source>Would you like to apply our default typeface (%1) to this score?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="361"/>
+        <location filename="../../mscore/file.cpp" line="362"/>
         <source>No</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="362"/>
+        <location filename="../../mscore/file.cpp" line="363"/>
         <source>Yes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="365"/>
+        <location filename="../../mscore/file.cpp" line="366"/>
         <source>Remember my choice and don&apos;t ask again</source>
         <translation type="unfinished"></translation>
     </message>
@@ -22436,34 +22441,34 @@ MusicXML 파일을 열 수 없습니다.</translation>
         <translation>카펠라 불러오기</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2256"/>
+        <location filename="../../mscore/file.cpp" line="2257"/>
         <source>Install SoundFont</source>
         <translation>사운드 폰트 설치 </translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2257"/>
+        <location filename="../../mscore/file.cpp" line="2258"/>
         <source>Do you want to install the SoundFont %1?</source>
         <translation>사운드 폰트를 설치 하시겠습니까 %1 ?</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2272"/>
+        <location filename="../../mscore/file.cpp" line="2273"/>
         <source>Overwrite?</source>
         <translation>덮어쓰시겠습니가?</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2273"/>
+        <location filename="../../mscore/file.cpp" line="2274"/>
         <source>%1 already exists.
 Do you want to overwrite it?</source>
         <translation>%1   이미 존재 합니다.
 덮어쓰시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2281"/>
+        <location filename="../../mscore/file.cpp" line="2282"/>
         <source>SoundFont installed</source>
         <translation>사운드 폰트가 설치 되었습니다</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2281"/>
+        <location filename="../../mscore/file.cpp" line="2282"/>
         <source>SoundFont installed. Please go to View &gt; Synthesizer to add it and View &gt; Mixer to choose an instrument sound.</source>
         <translation>사운드폰트를 설치했습니다. 보기 &gt; 신디사이저에 가서 설치하고 보기 &gt; 믹서에서 악기 소리를 고릅니다.</translation>
     </message>
