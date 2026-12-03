@@ -19,7 +19,10 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+#include <QtGlobal>
+
 #include "importtef.h"
+#include "measurehandler.h"
 #include "tuplethandler.h"
 
 #include "libmscore/box.h"
@@ -277,7 +280,7 @@ static void addGraceNotesToChord(Chord* chord, int pitch, int fret, int string, 
     chord->add(cr);
 }
 
-static Rest* addRest(Segment* segment, int track, TDuration tDuration, Fraction length, QColor color)
+static Rest* addRest(Segment* segment, int track, TDuration tDuration, Fraction length, QColor color, bool visible = true)
 {
     Rest* rest = new Rest(segment->score());
     if (rest) {
@@ -285,12 +288,13 @@ static Rest* addRest(Segment* segment, int track, TDuration tDuration, Fraction 
         rest->setDurationType(tDuration);
         rest->setTicks(length);
         rest->setColor(color);
+        rest->setVisible(visible);
         segment->add(rest);
     }
     return rest;
 }
 
-void TablEdit::createContents()
+void TablEdit::createContents(const MeasureHandler& measureHandler)
 {
     if (tefInstruments.size() == 0) {
         qDebug("error: no instruments");
@@ -328,10 +332,14 @@ void TablEdit::createContents()
                 if (firstNote->dots) {
                     tDuration.setDots(firstNote->dots);
                 }
+
+                const auto idx { measureHandler.measureIndex(firstNote->position, tefMeasures) };
+                const Fraction gapCorrection { measureHandler.sumPreviousGaps(idx), 64 };
                 const auto positionCorrection = tupletHandler.doTuplet(firstNote);
 
                 Fraction tick { firstNote->position, 64 }; // position is in 64th
                 tick += positionCorrection;
+                tick -= gapCorrection;
                 // qDebug("    positionCorrection %d/%d tick %d/%d length %d/%d",
                 //     positionCorrection.numerator(), positionCorrection.denominator(),
                 //     tick.numerator(), tick.denominator(),
@@ -431,19 +439,40 @@ void TablEdit::createLinkedTabs()
     }
 }
 
-void TablEdit::createMeasures()
+static Fraction reducedActualLength(const int actual, const int nominalDenominator)
+{
+    Fraction res { actual, 64 };
+    while (res.denominator() >= 2 * nominalDenominator && res.numerator() % 2 == 0) {
+        res.setNumerator(res.numerator() / 2);
+        res.setDenominator(res.denominator() / 2);
+    }
+    //qDebug("actual %d nominalDenominator %d res %d/%d", actual, nominalDenominator, res.numerator(), res.denominator());
+    return res;
+}
+
+void TablEdit::createMeasures(const MeasureHandler& measureHandler)
 {
     int lastKey { 0 };               // safe default
     Fraction lastTimeSig { -1, -1 }; // impossible value
     Fraction tick { 0, 1 };
-    for (const auto& tefMeasure : tefMeasures) {
+    for (size_t idx = 0; idx < tefMeasures.size(); ++idx) {
+        TefMeasure& tefMeasure { tefMeasures.at(idx) };
         // create measure
         auto measure = new Measure(score);
         measure->setTick(tick);
-        Fraction length{ tefMeasure.numerator, tefMeasure.denominator };
-        measure->setTimesig(length);
-        measure->setTicks(length);
+        Fraction nominalLength{ tefMeasure.numerator, tefMeasure.denominator };
+        Fraction actualLength{ reducedActualLength(measureHandler.actualSize(tefMeasures, idx), tefMeasure.denominator) };
+        measure->setTimesig(nominalLength);
+        measure->setTicks(actualLength);
         measure->setEndBarLineType(BarLineType::NORMAL, 0);
+#if 0
+        qDebug("measure %p tick %d/%d nominalLength %d/%d actualLength %d/%d",
+             measure,
+             tick.numerator(), tick.denominator(),
+             nominalLength.numerator(), nominalLength.denominator(),
+             actualLength.numerator(), actualLength.denominator()
+             );
+#endif
         score->measures()->add(measure);
 
         if (tick == Fraction { 0, 1 }) {
@@ -459,11 +488,11 @@ void TablEdit::createMeasures()
             auto s2 = measure->getSegment(SegmentType::TimeSig, tick);
             for (int i = 0; i < static_cast<int>(tefInstruments.size()); ++i) {
                 TimeSig* timesig = new TimeSig(score);
-                timesig->setSig(length);
+                timesig->setSig(nominalLength);
                 timesig->setTrack(i * VOICES);
                 s2->add(timesig);
             }
-            lastTimeSig = length;
+            lastTimeSig = nominalLength;
             createTempo();
         } else {
             if (tefMeasure.key != lastKey) {
@@ -476,21 +505,21 @@ void TablEdit::createMeasures()
                 }
                 lastKey = tefMeasure.key;
             }
-            if (!length.identical(lastTimeSig)) {
+            if (!nominalLength.identical(lastTimeSig)) {
                 auto s2 = measure->getSegment(SegmentType::TimeSig, tick);
                 for (int i = 0; i < static_cast<int>(tefInstruments.size()); ++i) {
                     TimeSig* timesig = new TimeSig(score);
-                    timesig->setSig(length);
+                    timesig->setSig(nominalLength);
                     timesig->setTrack(i * VOICES);
                     s2->add(timesig);
                 }
-                lastTimeSig = length;
+                lastTimeSig = nominalLength;
             }
         }
 
-        tick += length;
+        tick += actualLength;
     }
-    //score->setTempoMap();
+    //score->setUpTempoMap();
     // todo score->tempomap()->setTempo(...) ???
 }
 
@@ -580,14 +609,79 @@ void TablEdit::createRepeats()
     }
 }
 
+//---------------------------------------------------------
+//   fillGap
+//---------------------------------------------------------
+
+// Fill one gap (tstart - tend) in this track in this measure with rest(s).
+
+static void fillGap(Measure* measure, int track, const Fraction& tstart, const Fraction& tend)
+{
+    Fraction ctick = tstart;
+    Fraction restLen = tend - tstart;
+    //qDebug("measure %p track %zu tstart %d tend %d restLen %d len",
+    //     measure, track, tstart.ticks(), tend.ticks(), restLen.ticks());
+    auto durList = toDurationList(restLen, true);
+    //qDebug("durList.size %zu", durList.size());
+    for (const auto& dur : durList) {
+        //qDebug("type %d dots %d fraction %d/%d", dur.type(), dur.dots(), dur.fraction().numerator(), dur.fraction().denominator());
+        Segment* s = measure->getSegment(SegmentType::ChordRest, ctick);
+        addRest(s, track, dur, dur.fraction(), Qt::black, false);
+        ctick += dur.fraction();
+    }
+}
+
+//---------------------------------------------------------
+//   fillGapsInFirstVoices
+//---------------------------------------------------------
+
+// Fill gaps in first voice of every staff in this measure for this part with rest(s).
+
+static void fillGapsInFirstVoices(MasterScore* score)
+{
+    Q_ASSERT_X(score, "fillGapsInFirstVoices", "no score");
+
+    for (int idx = 0; idx < score->nstaves(); ++idx) {
+        for (Measure* measure = score->firstMeasure(); measure; measure = measure->nextMeasure()) {
+            Fraction measTick     = measure->tick();
+            Fraction measLen      = measure->ticks();
+            Fraction nextMeasTick = measTick + measLen;
+            //qDebug("measure %p idx %zu tick %d - %d (len %d)",
+            //     measure, idx, measTick.ticks(), nextMeasTick.ticks(), measLen.ticks());
+            int track = idx * VOICES;
+            Fraction endOfLastCR = measTick;
+            for (Segment* s = measure->first(); s; s = s->next()) {
+                Element* el = s->element(track);
+                if (el) {
+                    if (s->isChordRestType()) {
+                        ChordRest* cr  = static_cast<ChordRest*>(el);
+                        Fraction crTick     = cr->tick();
+                        Fraction crLen      = cr->globalTicks();
+                        if (crTick > endOfLastCR) {
+                            fillGap(measure, track, endOfLastCR, crTick);
+                        }
+                        endOfLastCR = crTick + crLen;
+                    }
+                }
+            }
+            if (nextMeasTick > endOfLastCR) {
+                fillGap(measure, track, endOfLastCR, nextMeasTick);
+            }
+        }
+    }
+}
+
 void TablEdit::createScore()
 {
+    MeasureHandler measureHandler;
+    measureHandler.calculate(tefContents, tefMeasures);
     createProperties();
     createParts();
     createTitleFrame();
-    createMeasures();
+    createMeasures(measureHandler);
     createNotesFrame();
-    createContents();
+    createContents(measureHandler);
+    fillGapsInFirstVoices(score);
     createRepeats();
     createTexts();
     createLinkedTabs();
@@ -905,27 +999,30 @@ void TablEdit::readTefMeasures()
     for (uint16_t i = 0; i < numberOfMeasures; ++i) {
         TefMeasure measure;
         measure.flag = readUInt8();
+        measure.isPickup = measure.flag & 0x08;
         /* uint8_t uTmp = */ readUInt8();
         measure.key = readInt8();
         measure.size = readUInt8();
         measure.denominator = readUInt8();
         measure.numerator = readUInt8();
         /* uint16_t margins = */ readUInt16();
-        // Skip malformed measures, add only correct ones
-        // this prevents MuseScore from crashing (but leads
-        // to data loss).
+        // In malformed measures, replace missing denominator
+        // and numerator by plausible defaults.
+        // Removing these measures would lead to data loss
+        // and require a more complex interaction with
+        // the measure handler.
         // As no instances of malformed measures have been
         // seen in real TablEdit files, a more structural
         // solution seems a waste of effort.
         if (measure.denominator == 0) {
             qDebug("measure %d: invalid denominator (%d)", i + 1, measure.denominator);
+            measure.denominator = 4;
         }
         else if (measure.numerator == 0) {
             qDebug("measure %d: invalid numerator (%d)", i + 1, measure.numerator);
+            measure.numerator = 4;
         }
-        else {
-            tefMeasures.push_back(measure);
-        }
+        tefMeasures.push_back(measure);
     }
 }
 

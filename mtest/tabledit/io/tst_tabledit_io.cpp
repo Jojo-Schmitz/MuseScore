@@ -38,6 +38,8 @@ private slots:
       void tefChord_C_D() { tefReadTest("chord_C_D"); }
       void tefCmaj_alternatives() { tefReadTest("cmaj_alternatives"); }
       void tefDynamic() { tefReadTest("dynamic"); }
+      void tefGaps_1() { tefReadTest("gaps_1"); }
+      void tefGaps_2() { tefReadTest("gaps_2"); }
       void tefGrace_1() { tefReadTest("grace_1"); }
       void tefGuitar() { tefReadTest("guitar"); }
       void tefGuitar_1_string() { tefReadTest("guitar_1_string"); }
@@ -56,6 +58,7 @@ private slots:
       void tefMulti_track_rests() { tefReadTest("multi_track_rests"); }
       void tefNotes_dotted() { tefReadTest("notes_dotted"); }
       void tefNotes_normal() { tefReadTest("notes_normal"); }
+      void tefPickup_measure() { tefReadTest("pickup_measure"); }
       void tefPositions() { tefReadTest("positions"); }
       void tefReading_list_1() { tefReadTest("reading_list_1"); }
       void tefReading_list_13() { tefReadTest("reading_list_13"); }

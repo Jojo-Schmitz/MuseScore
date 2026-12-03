@@ -114,16 +114,19 @@
         </Measure>
       <Measure>
         <voice>
-          <location>
-            <fractions>3/8</fractions>
-            </location>
-          <BarLine>
+          <TimeSig>
+            <sigN>3</sigN>
+            <sigD>4</sigD>
+            </TimeSig>
+          <Rest>
             <linkedMain/>
-            </BarLine>
-          </voice>
-        </Measure>
-      <Measure>
-        <voice>
+            <visible>0</visible>
+            <dots>1</dots>
+            <durationType>quarter</durationType>
+            <NoteDot>
+              <visible>0</visible>
+              </NoteDot>
+            </Rest>
           <Chord>
             <linkedMain/>
             <dots>1</dots>
@@ -136,6 +139,74 @@
               <string>5</string>
               </Note>
             </Chord>
+          <BarLine>
+            <linkedMain/>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <TimeSig>
+            <sigN>3</sigN>
+            <sigD>8</sigD>
+            </TimeSig>
+          <Rest>
+            <linkedMain/>
+            <visible>0</visible>
+            <dots>1</dots>
+            <durationType>quarter</durationType>
+            <NoteDot>
+              <visible>0</visible>
+              </NoteDot>
+            </Rest>
+          <BarLine>
+            <linkedMain/>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <TimeSig>
+            <sigN>4</sigN>
+            <sigD>8</sigD>
+            </TimeSig>
+          <Chord>
+            <linkedMain/>
+            <dots>1</dots>
+            <durationType>quarter</durationType>
+            <Note>
+              <linkedMain/>
+              <pitch>43</pitch>
+              <tpc>15</tpc>
+              <fret>3</fret>
+              <string>5</string>
+              </Note>
+            </Chord>
+          <Rest>
+            <linkedMain/>
+            <visible>0</visible>
+            <durationType>eighth</durationType>
+            </Rest>
+          <BarLine>
+            <linkedMain/>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <TimeSig>
+            <sigN>3</sigN>
+            <sigD>8</sigD>
+            </TimeSig>
+          <Rest>
+            <linkedMain/>
+            <visible>0</visible>
+            <dots>1</dots>
+            <durationType>quarter</durationType>
+            <NoteDot>
+              <visible>0</visible>
+              </NoteDot>
+            </Rest>
           <BarLine>
             <linkedMain/>
             </BarLine>
@@ -182,9 +253,48 @@ Measure 4’s numerator is invalid (zero).
         </Measure>
       <Measure>
         <voice>
-          <location>
-            <fractions>3/8</fractions>
-            </location>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <dots>1</dots>
+            <durationType>quarter</durationType>
+            <NoteDot>
+              <visible>0</visible>
+              </NoteDot>
+            </Rest>
+          <Chord>
+            <linked>
+              </linked>
+            <dots>1</dots>
+            <durationType>quarter</durationType>
+            <Note>
+              <linked>
+                </linked>
+              <pitch>41</pitch>
+              <tpc>13</tpc>
+              <fret>1</fret>
+              <string>5</string>
+              </Note>
+            </Chord>
+          <BarLine>
+            <linked>
+              </linked>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <dots>1</dots>
+            <durationType>quarter</durationType>
+            <NoteDot>
+              <visible>0</visible>
+              </NoteDot>
+            </Rest>
           <BarLine>
             <linked>
               </linked>
@@ -201,12 +311,36 @@ Measure 4’s numerator is invalid (zero).
             <Note>
               <linked>
                 </linked>
-              <pitch>41</pitch>
-              <tpc>13</tpc>
-              <fret>1</fret>
+              <pitch>43</pitch>
+              <tpc>15</tpc>
+              <fret>3</fret>
               <string>5</string>
               </Note>
             </Chord>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <durationType>eighth</durationType>
+            </Rest>
+          <BarLine>
+            <linked>
+              </linked>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <dots>1</dots>
+            <durationType>quarter</durationType>
+            <NoteDot>
+              <visible>0</visible>
+              </NoteDot>
+            </Rest>
           <BarLine>
             <linked>
               </linked>

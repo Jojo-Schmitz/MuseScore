@@ -131,8 +131,8 @@
               </Note>
             </Chord>
           <Beam>
-            <l1>-7</l1>
-            <l2>-7</l2>
+            <l1>-3</l1>
+            <l2>-3</l2>
             </Beam>
           <Chord>
             <linkedMain/>
@@ -173,7 +173,7 @@
           <Chord>
             <linkedMain/>
             <dots>1</dots>
-            <durationType>64th</durationType>
+            <durationType>32nd</durationType>
             <Note>
               <linkedMain/>
               <pitch>55</pitch>
@@ -182,24 +182,6 @@
               <string>2</string>
               </Note>
             </Chord>
-          <location>
-            <fractions>-1/128</fractions>
-            </location>
-          <Chord>
-            <linkedMain/>
-            <dots>1</dots>
-            <durationType>64th</durationType>
-            <Note>
-              <linkedMain/>
-              <pitch>55</pitch>
-              <tpc>15</tpc>
-              <fret>0</fret>
-              <string>2</string>
-              </Note>
-            </Chord>
-          <location>
-            <fractions>1/128</fractions>
-            </location>
           <BarLine>
             <linkedMain/>
             </BarLine>
@@ -296,7 +278,7 @@
             <linked>
               </linked>
             <dots>1</dots>
-            <durationType>64th</durationType>
+            <durationType>32nd</durationType>
             <Note>
               <linked>
                 </linked>
@@ -306,26 +288,6 @@
               <string>2</string>
               </Note>
             </Chord>
-          <location>
-            <fractions>-1/128</fractions>
-            </location>
-          <Chord>
-            <linked>
-              </linked>
-            <dots>1</dots>
-            <durationType>64th</durationType>
-            <Note>
-              <linked>
-                </linked>
-              <pitch>55</pitch>
-              <tpc>15</tpc>
-              <fret>0</fret>
-              <string>2</string>
-              </Note>
-            </Chord>
-          <location>
-            <fractions>1/128</fractions>
-            </location>
           <BarLine>
             <linked>
               </linked>
