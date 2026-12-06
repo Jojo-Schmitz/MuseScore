@@ -134,19 +134,8 @@
           <Rest>
             <linkedMain/>
             <dots>1</dots>
-            <durationType>64th</durationType>
+            <durationType>32nd</durationType>
             </Rest>
-          <location>
-            <fractions>-1/128</fractions>
-            </location>
-          <Rest>
-            <linkedMain/>
-            <dots>1</dots>
-            <durationType>64th</durationType>
-            </Rest>
-          <location>
-            <fractions>1/128</fractions>
-            </location>
           <BarLine>
             <linkedMain/>
             </BarLine>
@@ -203,20 +192,8 @@
             <linked>
               </linked>
             <dots>1</dots>
-            <durationType>64th</durationType>
+            <durationType>32nd</durationType>
             </Rest>
-          <location>
-            <fractions>-1/128</fractions>
-            </location>
-          <Rest>
-            <linked>
-              </linked>
-            <dots>1</dots>
-            <durationType>64th</durationType>
-            </Rest>
-          <location>
-            <fractions>1/128</fractions>
-            </location>
           <BarLine>
             <linked>
               </linked>
