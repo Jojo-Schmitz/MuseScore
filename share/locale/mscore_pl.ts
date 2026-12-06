@@ -14134,7 +14134,7 @@ przed zamknięciem?</translation>
     <message>
         <location filename="../../mscore/file.cpp" line="297"/>
         <source>TablEdit Files (experimental)</source>
-        <translation type="unfinished">Pliki TablEdit (eksperymentalnie)</translation>
+        <translation>Pliki TablEdit (eksperymentalnie)</translation>
     </message>
     <message>
         <location filename="../../mscore/file.cpp" line="298"/>
@@ -17002,17 +17002,17 @@ Zaznacz takt i spróbuj ponownie.</translation>
     <message>
         <location filename="../../mscore/instrwidget.cpp" line="187"/>
         <source>Custom Standard</source>
-        <translation>Standardowa niestandardowa</translation>
+        <translation>Niestandardowa standardowa</translation>
     </message>
     <message>
         <location filename="../../mscore/instrwidget.cpp" line="189"/>
         <source>Custom Percussion</source>
-        <translation>Perkusja niestandardowa</translation>
+        <translation>Niestandardowa perkusja</translation>
     </message>
     <message>
         <location filename="../../mscore/instrwidget.cpp" line="191"/>
         <source>Custom Tablature</source>
-        <translation>Tabulatura niestandardowa</translation>
+        <translation>Niestandardowa tabulatura</translation>
     </message>
 </context>
 <context>
@@ -23344,7 +23344,7 @@ Uwaga: &quot;Ctrl+Shift+1&quot; to jedna kombinacja klawiszy.</translation>
     <message>
         <location filename="../../libmscore/stafftype.cpp" line="37"/>
         <source>Standard</source>
-        <translation>Standardowy</translation>
+        <translation>Standardowa</translation>
     </message>
     <message>
         <location filename="../../libmscore/stafftype.cpp" line="38"/>
