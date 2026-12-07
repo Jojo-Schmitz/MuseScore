@@ -61,6 +61,7 @@ private slots:
       void tefNotes_normal() { tefReadTest("notes_normal"); }
       void tefNote_past_end_of_score() { tefReadTest("note_past_end_of_score"); }
       void tefPickup_measure() { tefReadTest("pickup_measure"); }
+      void tefPickup_measure_dotted_64th() { tefReadTest("pickup_measure_dotted_64th"); }
       void tefPositions() { tefReadTest("positions"); }
       void tefReading_list_1() { tefReadTest("reading_list_1"); }
       void tefReading_list_13() { tefReadTest("reading_list_13"); }
