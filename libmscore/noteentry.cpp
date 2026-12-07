@@ -10,6 +10,8 @@
 //  the file LICENCE.GPL
 //=============================================================================
 
+#include <set>
+
 #include "accidental.h"
 #include "chord.h"
 #include "drumset.h"
@@ -636,8 +638,22 @@ void Score::localInsertChord(const Position& pos)
             Measure* m = score->tick2measure(tick);
             undo(new ChangeMeasureLen(m, targetMeasureLen));
             Segment* scoreSeg = m->tick2segment(tick);
-            for (Segment* s = scoreSeg; s; s = s->next())
+            std::set<Tuplet*> tuplets;
+            for (Segment* s = scoreSeg; s; s = s->next()) {
+                  if (s->isChordRestType()) {
+                        for (Element* e : s->elist()) {
+                              if (!e || !e->isChordRest())
+                                    continue;
+                              for (Tuplet* t = toChordRest(e)->tuplet(); t; t = t->tuplet()) {
+                                    if (t->tick() >= tick)
+                                          tuplets.insert(t);
+                                    }
+                              }
+                        }
                   s->undoChangeProperty(Pid::TICK, s->rtick() + len);
+                  }
+            for (Tuplet* t : tuplets)
+                  t->undoChangeProperty(Pid::TICK, t->tick() + len);
             }
 
       // Fill the inserted time with rests.
