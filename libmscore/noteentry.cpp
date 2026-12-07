@@ -10,6 +10,8 @@
 //  the file LICENCE.GPL
 //=============================================================================
 
+#include <set>
+
 #include "accidental.h"
 #include "chord.h"
 #include "drumset.h"
@@ -573,6 +575,19 @@ void Score::repitchNote(const Position& p, bool replace)
             _is.moveInputPos(next->segment());
       }
 
+// whether a tuplet in any track of the measure starts before tick and ends after it
+static bool tickInTuplet(const Measure* measure, const Fraction& tick)
+      {
+      for (const Segment* s = measure->first(SegmentType::ChordRest); s && s->tick() < tick; s = s->next(SegmentType::ChordRest)) {
+            for (const Element* e : s->elist()) {
+                  const Tuplet* t = e && e->isChordRest() ? toChordRest(e)->topTuplet() : nullptr;
+                  if (t && t->endTick() > tick)
+                        return true;
+                  }
+            }
+      return false;
+      }
+
 //---------------------------------------------------------
 //   insertChord
 //---------------------------------------------------------
@@ -588,7 +603,8 @@ void Score::insertChord(const Position& pos)
       if (!el || !(el->isNote() || el->isRest()))
             return;
       Segment* seg = pos.segment;
-      if (seg->splitsTuplet()) {
+      // inserting time changes every staff of the main score, also from a part
+       if (tickInTuplet(score()->masterScore()->tick2measure(seg->tick()), seg->tick())) {
             MScore::setError(CANNOT_INSERT_TUPLET);
             return;
             }
@@ -622,8 +638,22 @@ void Score::localInsertChord(const Position& pos)
             Measure* m = score->tick2measure(tick);
             undo(new ChangeMeasureLen(m, targetMeasureLen));
             Segment* scoreSeg = m->tick2segment(tick);
-            for (Segment* s = scoreSeg; s; s = s->next())
+            std::set<Tuplet*> tuplets;
+            for (Segment* s = scoreSeg; s; s = s->next()) {
+                  if (s->isChordRestType()) {
+                        for (Element* e : s->elist()) {
+                              if (!e || !e->isChordRest())
+                                    continue;
+                              for (Tuplet* t = toChordRest(e)->tuplet(); t; t = t->tuplet()) {
+                                    if (t->tick() >= tick)
+                                          tuplets.insert(t);
+                                    }
+                              }
+                        }
                   s->undoChangeProperty(Pid::TICK, s->rtick() + len);
+                  }
+            for (Tuplet* t : tuplets)
+                  t->undoChangeProperty(Pid::TICK, t->tick() + len);
             }
 
       // Fill the inserted time with rests.

@@ -1182,6 +1182,9 @@ bool Tuplet::setProperty(Pid propertyId, const QVariant& v)
                   if (_number)
                         _number->setProperty(propertyId, v);
                   break;
+            case Pid::TICK:
+                  setTick(v.value<Fraction>());
+                  break;
             default:
                   return DurationElement::setProperty(propertyId, v);
             }
