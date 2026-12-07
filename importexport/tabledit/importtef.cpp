@@ -1018,9 +1018,13 @@ void TablEdit::readTefMeasures()
             qDebug("measure %d: invalid denominator (%d)", i + 1, measure.denominator);
             measure.denominator = 4;
         }
-        else if (measure.numerator == 0) {
+        if (measure.numerator == 0) {
             qDebug("measure %d: invalid numerator (%d)", i + 1, measure.numerator);
             measure.numerator = 4;
+        }
+        if (measure.size != (64 * measure.numerator / measure.denominator)) {
+            qDebug("measure %d: invalid size (%d)", i + 1, measure.size);
+            // no need to correct measure size, it is not used
         }
         tefMeasures.push_back(measure);
     }
