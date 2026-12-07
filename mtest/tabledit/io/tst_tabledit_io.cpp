@@ -64,6 +64,13 @@ private slots:
       void tefPickup_measure_dotted_64th() { tefReadTest("pickup_measure_dotted_64th"); }
       void tefPositions() { tefReadTest("positions"); }
       void tefReading_list_1() { tefReadTest("reading_list_1"); }
+      void tefReading_list_2() { tefReadTest("reading_list_2"); }
+      void tefReading_list_3() { tefReadTest("reading_list_3"); }
+      void tefReading_list_4() { tefReadTest("reading_list_4"); }
+      void tefReading_list_5() { tefReadTest("reading_list_5"); }
+      void tefReading_list_6() { tefReadTest("reading_list_6"); }
+      void tefReading_list_7() { tefReadTest("reading_list_7"); }
+      void tefReading_list_8() { tefReadTest("reading_list_8"); }
       void tefReading_list_13() { tefReadTest("reading_list_13"); }
       void tefRests_dotted() { tefReadTest("rests_dotted"); }
       void tefRests_normal() { tefReadTest("rests_normal"); }
