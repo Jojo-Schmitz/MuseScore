@@ -59,6 +59,7 @@ private slots:
       void tefMulti_track_rests() { tefReadTest("multi_track_rests"); }
       void tefNotes_dotted() { tefReadTest("notes_dotted"); }
       void tefNotes_normal() { tefReadTest("notes_normal"); }
+      void tefNote_past_end_of_score() { tefReadTest("note_past_end_of_score"); }
       void tefPickup_measure() { tefReadTest("pickup_measure"); }
       void tefPositions() { tefReadTest("positions"); }
       void tefReading_list_1() { tefReadTest("reading_list_1"); }

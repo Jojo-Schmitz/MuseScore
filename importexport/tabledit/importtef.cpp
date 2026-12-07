@@ -334,6 +334,10 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
                 }
 
                 const auto idx { measureHandler.measureIndex(firstNote->position, tefMeasures) };
+                if (idx == -1) {
+                    qDebug("error: no measure (index equals -1)");
+                    continue; // shouldn't happen
+                }
                 const Fraction gapCorrection { measureHandler.sumPreviousGaps(idx), 64 };
                 const auto positionCorrection = tupletHandler.doTuplet(firstNote);
 

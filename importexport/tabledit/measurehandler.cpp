@@ -149,7 +149,7 @@ int MeasureHandler::offsetInMeasure(int tstart, const std::vector<TefMeasure>& t
 void MeasureHandler::updateGapLeft(std::vector<int>& gapLeft, const int position, const std::vector<TefMeasure>& tefMeasures)
 {
     auto index { measureIndex(position, tefMeasures) };
-    if (tefMeasures.at(index).isPickup) {
+    if (0 <= index && tefMeasures.at(index).isPickup) {
         auto offset { offsetInMeasure(position, tefMeasures) };
         if (0 <= index && 0 <= offset) {
             if (offset < gapLeft[index]) {
@@ -166,7 +166,7 @@ void MeasureHandler::updateGapRight(std::vector<int>& gapRight, const TefNote& n
 {
     auto pos { note.position };
     auto index { measureIndex(pos, tefMeasures) };
-    if (tefMeasures.at(index).isPickup) {
+    if (0 <= index && tefMeasures.at(index).isPickup) {
         auto offset { offsetInMeasure(pos, tefMeasures) };
         //qDebug("pos %d index %d offset %d", pos, index, offset);
         if (0 <= index && 0 <= offset) {
