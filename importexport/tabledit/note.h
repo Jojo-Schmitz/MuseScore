@@ -21,6 +21,8 @@
  */
 #pragma once
 
+#include <stdint.h>
+
 namespace tabledit {
 int durationToInt(uint8_t duration);
 } // namespace tabledit
