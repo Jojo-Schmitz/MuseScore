@@ -106,9 +106,11 @@
               <string>5</string>
               </Note>
             </Chord>
-          <location>
-            <fractions>1/4</fractions>
-            </location>
+          <Rest>
+            <linkedMain/>
+            <visible>0</visible>
+            <durationType>quarter</durationType>
+            </Rest>
           <Chord>
             <linkedMain/>
             <durationType>quarter</durationType>
@@ -120,9 +122,11 @@
               <string>3</string>
               </Note>
             </Chord>
-          <location>
-            <fractions>1/4</fractions>
-            </location>
+          <Rest>
+            <linkedMain/>
+            <visible>0</visible>
+            <durationType>quarter</durationType>
+            </Rest>
           <BarLine>
             <linkedMain/>
             </BarLine>
@@ -193,9 +197,12 @@
               <string>5</string>
               </Note>
             </Chord>
-          <location>
-            <fractions>1/4</fractions>
-            </location>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <durationType>quarter</durationType>
+            </Rest>
           <Chord>
             <linked>
               </linked>
@@ -209,9 +216,12 @@
               <string>3</string>
               </Note>
             </Chord>
-          <location>
-            <fractions>1/4</fractions>
-            </location>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <durationType>quarter</durationType>
+            </Rest>
           <BarLine>
             <linked>
               </linked>

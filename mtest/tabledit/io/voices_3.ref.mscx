@@ -106,9 +106,11 @@
               <string>5</string>
               </Note>
             </Chord>
-          <location>
-            <fractions>1/2</fractions>
-            </location>
+          <Rest>
+            <linkedMain/>
+            <visible>0</visible>
+            <durationType>half</durationType>
+            </Rest>
           <BarLine>
             <linkedMain/>
             </BarLine>
@@ -191,9 +193,12 @@
               <string>5</string>
               </Note>
             </Chord>
-          <location>
-            <fractions>1/2</fractions>
-            </location>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <durationType>half</durationType>
+            </Rest>
           <BarLine>
             <linked>
               </linked>

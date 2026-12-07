@@ -113,9 +113,11 @@
         </Measure>
       <Measure>
         <voice>
-          <location>
-            <fractions>1/1</fractions>
-            </location>
+          <Rest>
+            <linkedMain/>
+            <visible>0</visible>
+            <durationType>whole</durationType>
+            </Rest>
           <BarLine>
             <linkedMain/>
             </BarLine>
@@ -131,6 +133,36 @@
               <pitch>41</pitch>
               <tpc>13</tpc>
               <fret>1</fret>
+              <string>5</string>
+              </Note>
+            </Chord>
+          <BarLine>
+            <linkedMain/>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <Rest>
+            <linkedMain/>
+            <visible>0</visible>
+            <durationType>whole</durationType>
+            </Rest>
+          <BarLine>
+            <linkedMain/>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <Chord>
+            <linkedMain/>
+            <durationType>whole</durationType>
+            <Note>
+              <linkedMain/>
+              <pitch>43</pitch>
+              <tpc>15</tpc>
+              <fret>3</fret>
               <string>5</string>
               </Note>
             </Chord>
@@ -179,9 +211,12 @@ Measure 4’s numerator is invalid (zero).
         </Measure>
       <Measure>
         <voice>
-          <location>
-            <fractions>1/1</fractions>
-            </location>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <durationType>whole</durationType>
+            </Rest>
           <BarLine>
             <linked>
               </linked>
@@ -200,6 +235,41 @@ Measure 4’s numerator is invalid (zero).
               <pitch>41</pitch>
               <tpc>13</tpc>
               <fret>1</fret>
+              <string>5</string>
+              </Note>
+            </Chord>
+          <BarLine>
+            <linked>
+              </linked>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <Rest>
+            <linked>
+              </linked>
+            <visible>0</visible>
+            <durationType>whole</durationType>
+            </Rest>
+          <BarLine>
+            <linked>
+              </linked>
+            </BarLine>
+          </voice>
+        </Measure>
+      <Measure>
+        <voice>
+          <Chord>
+            <linked>
+              </linked>
+            <durationType>whole</durationType>
+            <Note>
+              <linked>
+                </linked>
+              <pitch>43</pitch>
+              <tpc>15</tpc>
+              <fret>3</fret>
               <string>5</string>
               </Note>
             </Chord>
