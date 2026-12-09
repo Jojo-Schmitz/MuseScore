@@ -33,6 +33,7 @@
 #include "libmscore/excerpt.h"
 #include "libmscore/keysig.h"
 #include "libmscore/measure.h"
+#include "libmscore/measurebase.h"
 #include "libmscore/part.h"
 #include "libmscore/rest.h"
 #include "libmscore/staff.h"
@@ -601,10 +602,11 @@ void TablEdit::createRepeats()
 
     ReadingList readingList;
     readingList.calculate(tefMeasures.size(), tefReadingList);
+    Measure* m { score->firstMeasure() };
     for (size_t i = 0; i < tefMeasures.size(); ++i) {
-        Measure* m { score->crMeasure(i) };
         m->setRepeatStart(readingList.status().at(i).repeatStart);
         m->setRepeatEnd(readingList.status().at(i).repeatEnd);
+        m = m->nextMeasure();
     }
     if (readingList.status().back().barlineEnd) {
         Measure* m { score->crMeasure(tefMeasures.size() - 1) };
