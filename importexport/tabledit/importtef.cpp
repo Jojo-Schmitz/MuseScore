@@ -1052,7 +1052,16 @@ void TablEdit::readTefReadingList()
         for (uint16_t j = 4; j < structSize; ++j) {
             readUInt8();
         }
-        tefReadingList.push_back(item);
+        // filter out invalid reading list items
+        if (1 <= item.firstMeasure
+                && item.firstMeasure <= item.lastMeasure
+                && item.lastMeasure <= static_cast<int>(tefMeasures.size())) {
+            tefReadingList.push_back(item);
+        }
+        else {
+            qDebug("ignoring invalid reading list item (firstMeasure=%d lastMeasure=%d #measures=%ld)",
+                   item.firstMeasure, item.lastMeasure, tefMeasures.size());
+        }
     }
 }
 
