@@ -602,7 +602,7 @@ qreal FretDiagram::centerX() const
 //    written, edit the writeNew function. writeOld is purely compatibility.
 //---------------------------------------------------------
 
-static const std::array<Pid, 8> pids { {
+static const std::array<Pid, 9> pids { {
       Pid::MIN_DISTANCE,
       Pid::FRET_OFFSET,
       Pid::FRET_FRETS,
@@ -610,7 +610,8 @@ static const std::array<Pid, 8> pids { {
       Pid::FRET_NUT,
       Pid::MAG,
       Pid::FRET_NUM_POS,
-      Pid::ORIENTATION
+      Pid::ORIENTATION,
+      Pid::PLACEMENT
       } };
 
 void FretDiagram::write(XmlWriter& xml) const
