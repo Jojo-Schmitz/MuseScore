@@ -2754,7 +2754,7 @@ void Measure::sortStaves(QList<int>& dst)
       _mstaves = ms;
 
       for (unsigned staffIdx = 0; staffIdx < _mstaves.size(); ++staffIdx)
-            _mstaves[staffIdx]->lines()->setTrack(staffIdx * VOICES);
+            _mstaves[staffIdx]->setTrack(staff2track(staffIdx));
       for (Segment& s : _segments)
             s.sortStaves(dst);
 
