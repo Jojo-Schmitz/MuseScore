@@ -23,6 +23,7 @@
 
 #include "importtef.h"
 #include "measurehandler.h"
+#include "readinglist.h"
 #include "tuplethandler.h"
 
 #include "libmscore/box.h"
@@ -32,6 +33,7 @@
 #include "libmscore/excerpt.h"
 #include "libmscore/keysig.h"
 #include "libmscore/measure.h"
+#include "libmscore/measurebase.h"
 #include "libmscore/part.h"
 #include "libmscore/rest.h"
 #include "libmscore/staff.h"
@@ -592,24 +594,23 @@ void TablEdit::createProperties()
 
 void TablEdit::createRepeats()
 {
-    // qDebug("reading list size %zu number of measures %zu", tefReadingList.size(), tefMeasures.size());
-    // proof of concept: add repeat to whole score if
-    // - reading list contains two items
-    // - both spanning the entire score
-    if (tefReadingList.size() == 2
-        && tefReadingList.at(0).firstMeasure == 1 && tefReadingList.at(0).lastMeasure == static_cast<int>(tefMeasures.size())
-        && tefReadingList.at(1).firstMeasure == 1 && tefReadingList.at(1).lastMeasure == static_cast<int>(tefMeasures.size())
-        ) {
-        // qDebug("do it");
-        Measure* first { score->firstMeasure() };
-        Measure* last { score->lastMeasure() };
-        if (!first || !last) {
-            return;
-        }
-        first->setRepeatStart(true);
-        last->setRepeatEnd(true);
-    } else {
-        // qDebug("no score repeat");
+    //qDebug("reading list size %zu number of measures %zu", tefReadingList.size(), tefMeasures.size());
+    if (tefMeasures.empty()) {
+        qDebug("no measures");
+        return;
+    }
+
+    ReadingList readingList;
+    readingList.calculate(tefMeasures.size(), tefReadingList);
+    Measure* m { score->firstMeasure() };
+    for (size_t i = 0; i < tefMeasures.size(); ++i) {
+        m->setRepeatStart(readingList.status().at(i).repeatStart);
+        m->setRepeatEnd(readingList.status().at(i).repeatEnd);
+        m = m->nextMeasure();
+    }
+    if (readingList.status().back().barlineEnd) {
+        Measure* m { score->crMeasure(tefMeasures.size() - 1) };
+        m->setEndBarLineType(BarLineType::END, 0);
     }
 }
 
@@ -1053,7 +1054,16 @@ void TablEdit::readTefReadingList()
         for (uint16_t j = 4; j < structSize; ++j) {
             readUInt8();
         }
-        tefReadingList.push_back(item);
+        // filter out invalid reading list items
+        if (1 <= item.firstMeasure
+                && item.firstMeasure <= item.lastMeasure
+                && item.lastMeasure <= static_cast<int>(tefMeasures.size())) {
+            tefReadingList.push_back(item);
+        }
+        else {
+            qDebug("ignoring invalid reading list item (firstMeasure=%d lastMeasure=%d #measures=%ld)",
+                   item.firstMeasure, item.lastMeasure, tefMeasures.size());
+        }
     }
 }
 

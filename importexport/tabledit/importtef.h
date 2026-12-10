@@ -82,6 +82,12 @@ struct TefNote {
     int graceFret { -1 };   // invalid
 };
 
+struct TefReadingListItem {
+    int firstMeasure { 0 };
+    int lastMeasure { 0 };
+    std::string label;
+};
+
 class TablEdit
 {
 //    muse::io::IODevice* _file = nullptr;
@@ -131,11 +137,6 @@ class TablEdit
         int options { 0 };
         std::array<int, 12> tuning = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
         std::string name;
-    };
-
-    struct TefReadingListItem {
-        int firstMeasure { 0 };
-        int lastMeasure { 0 };
     };
 
     struct TefTextMarker {

@@ -81,8 +81,6 @@
         <height>10</height>
         </VBox>
       <Measure>
-        <startRepeat/>
-        <endRepeat>2</endRepeat>
         <voice>
           <KeySig>
             <linkedMain/>
@@ -102,12 +100,16 @@
             <durationType>whole</durationType>
             <Note>
               <linkedMain/>
-              <pitch>48</pitch>
-              <tpc>14</tpc>
-              <fret>3</fret>
-              <string>4</string>
+              <pitch>40</pitch>
+              <tpc>18</tpc>
+              <fret>0</fret>
+              <string>5</string>
               </Note>
             </Chord>
+          <BarLine>
+            <subtype>end</subtype>
+            <linkedMain/>
+            </BarLine>
           </voice>
         </Measure>
       </Staff>
@@ -116,25 +118,27 @@
         <voice>
           <KeySig>
             <linked>
-              <indexDiff>-3</indexDiff>
               </linked>
             <accidental>0</accidental>
             </KeySig>
           <Chord>
             <linked>
-              <indexDiff>-3</indexDiff>
               </linked>
             <durationType>whole</durationType>
             <Note>
               <linked>
-                <indexDiff>-3</indexDiff>
                 </linked>
-              <pitch>48</pitch>
-              <tpc>14</tpc>
-              <fret>3</fret>
-              <string>4</string>
+              <pitch>40</pitch>
+              <tpc>18</tpc>
+              <fret>0</fret>
+              <string>5</string>
               </Note>
             </Chord>
+          <BarLine>
+            <subtype>end</subtype>
+            <linked>
+              </linked>
+            </BarLine>
           </voice>
         </Measure>
       </Staff>
