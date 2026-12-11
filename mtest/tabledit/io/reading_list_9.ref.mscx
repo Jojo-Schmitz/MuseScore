@@ -117,6 +117,7 @@
         <voice>
           <Spanner type="Volta">
             <Volta>
+              <endHookType>1</endHookType>
               <beginText>1</beginText>
               <endings>1</endings>
               </Volta>

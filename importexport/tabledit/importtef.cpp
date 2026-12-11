@@ -353,6 +353,9 @@ static void addVolta(Score* score, Measure* measure, const Ending& ending)
     volta->setTick2(endMeasure->endTick());
     volta->setVisible(true);
     volta->setEndings({ ending.number });
+    if (ending.number == 1) {
+        volta->setVoltaType(Volta::Type::CLOSED);
+    }
     QString text;
     text += QString("%1").arg(ending.number);
     volta->setText(text);
