@@ -44,6 +44,7 @@
 #include "libmscore/textframe.h"
 #include "libmscore/tie.h"
 #include "libmscore/timesig.h"
+#include "libmscore/volta.h"
 
 using namespace Ms;
 
@@ -294,6 +295,32 @@ static Rest* addRest(Segment* segment, int track, TDuration tDuration, Fraction 
         segment->add(rest);
     }
     return rest;
+}
+
+static void addVolta(Score* score, Measure* measure, const Ending& ending)
+{
+    constexpr int voltaTrackIdx = 0;
+
+    Measure* endMeasure = measure;
+    for (int countdown = ending.duration - 1; countdown > 0; countdown--) {
+        Measure* next = endMeasure->nextMeasure();
+        if (!next) {
+            qDebug("Ending at TBD specifies non-existent end measure.");
+            return;
+        }
+        endMeasure = next;
+    }
+
+    Volta* volta = new Volta(score);
+    volta->setTrack(voltaTrackIdx);
+    volta->setTick(measure->tick());
+    volta->setTick2(endMeasure->endTick());
+    volta->setVisible(true);
+    volta->setEndings({ ending.number });
+    QString text;
+    text += QString("%1").arg(ending.number);
+    volta->setText(text);
+    score->addElement(volta);
 }
 
 void TablEdit::createContents(const MeasureHandler& measureHandler)
@@ -606,6 +633,9 @@ void TablEdit::createRepeats()
     for (size_t i = 0; i < tefMeasures.size(); ++i) {
         m->setRepeatStart(readingList.status().at(i).repeatStart);
         m->setRepeatEnd(readingList.status().at(i).repeatEnd);
+        if (const std::optional<Ending>& ending = readingList.status().at(i).ending) {
+            addVolta(score, m, ending.value());
+        }
         m = m->nextMeasure();
     }
     if (readingList.status().back().barlineEnd) {
