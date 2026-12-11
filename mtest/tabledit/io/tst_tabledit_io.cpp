@@ -57,6 +57,7 @@ private slots:
       void tefMeasure_invalid_length_2() { tefReadTest("measure_invalid_length_2"); }
       void tefMeasure_invalid_length_3() { tefReadTest("measure_invalid_length_3"); }
       void tefMetadata() { tefReadTest("metadata"); }
+      void tefMulti_track_frets() { tefReadTest("multi_track_frets"); }
       void tefMulti_track_rests() { tefReadTest("multi_track_rests"); }
       void tefNotes_dotted() { tefReadTest("notes_dotted"); }
       void tefNotes_normal() { tefReadTest("notes_normal"); }
