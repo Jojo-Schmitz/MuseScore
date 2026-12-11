@@ -84,6 +84,11 @@ private slots:
       void tefStaff_text_2() { tefReadTest("staff_text_2"); }
       void tefTie_1() { tefReadTest("tie_1"); }
       void tefTie_2() { tefReadTest("tie_2"); }
+      void tefTie_3() { tefReadTest("tie_3"); }
+#if 0
+// generate reference file and enable when issue #32769 has been solved
+      void tefTie_4() { tefReadTest("tie_4"); }
+#endif
       void tefTime_signatures() { tefReadTest("time_signatures"); }
       void tefTime_signatures_2() { tefReadTest("time_signatures_2"); }
       void tefTime_signatures_3() { tefReadTest("time_signatures_3"); }

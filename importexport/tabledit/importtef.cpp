@@ -267,7 +267,8 @@ static QString fingeringTextRH(int rightFinger)
     }
 }
 
-static void addNoteToChord(Chord* chord, const TefNote* tefNote, int pitch, QColor color)
+static void addNoteToChord(Chord* chord, const TefNote* tefNote, int pitch, QColor color,
+                           std::vector<Note*>& tiedNotes)
 {
     // qDebug("pitch %d", pitch);
     Note* note = new Note(chord->score());
@@ -279,7 +280,7 @@ static void addNoteToChord(Chord* chord, const TefNote* tefNote, int pitch, QCol
         note->setString(tefNote->string - 1);
         note->setColor(color);
         if (tefNote->tie) {
-            connectTie(chord, note);
+            tiedNotes.push_back(note);
         }
         if (tefNote->fingeringLH) {
             Fingering* fi = new Fingering(chord->score());
@@ -375,6 +376,7 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
 
     for (int part = 0; part < static_cast<int>(tefInstruments.size()); ++part) {
         // qDebug("part %zu", part);
+        std::vector<Note*> tiedNotes;
         for (int voice = 0; voice < VOICES; ++voice) {
             // qDebug("- voice %zu", voice);
             auto& voiceContent { voiceAllocators.at(part).voiceContent(voice) };
@@ -463,7 +465,7 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
                             int pitch = 96 - instrument.tuning.at(note->string - stringOffset - 1) + note->fret;
                             // qDebug("      -> string %d fret %d pitch %d", note->string, note->fret, pitch);
                             // note TableEdit's strings start at 1, MuseScore's at 0
-                            addNoteToChord(chord, note, pitch, toColor(voice));
+                            addNoteToChord(chord, note, pitch, toColor(voice), tiedNotes);
                             if (note->hasGrace) {
                                 // todo fix magical constant 96 and code duplication
                                 int gracePitch = 96 - instrument.tuning.at(/* todo */ note->string - stringOffset - 1) + note->graceFret;
@@ -474,6 +476,9 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
                     }
                 }
             }
+        }
+        for (const auto note : tiedNotes) {
+            connectTie(note->chord(), note);
         }
     }
 }
