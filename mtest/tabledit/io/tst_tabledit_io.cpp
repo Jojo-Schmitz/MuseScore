@@ -73,6 +73,8 @@ private slots:
       void tefReading_list_8() { tefReadTest("reading_list_8"); }
       void tefReading_list_9() { tefReadTest("reading_list_9"); }
       void tefReading_list_10() { tefReadTest("reading_list_10"); }
+      void tefReading_list_11() { tefReadTest("reading_list_11"); }
+      void tefReading_list_12() { tefReadTest("reading_list_12"); }
       void tefReading_list_13() { tefReadTest("reading_list_13"); }
       void tefReading_list_14() { tefReadTest("reading_list_14"); }
       void tefRests_dotted() { tefReadTest("rests_dotted"); }

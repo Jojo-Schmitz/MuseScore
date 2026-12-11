@@ -633,6 +633,21 @@ void TablEdit::createRepeats()
     for (size_t i = 0; i < tefMeasures.size(); ++i) {
         m->setRepeatStart(readingList.status().at(i).repeatStart);
         m->setRepeatEnd(readingList.status().at(i).repeatEnd);
+        const int repeatCount { readingList.status().at(i).repeatCount };
+        if (repeatCount > 2) {
+            m->setRepeatCount(repeatCount);
+            Segment* segment { m->getSegment(SegmentType::ChordRest, m->endTick()) };
+            if (!segment) {
+                qDebug("error: no segment");
+                continue;
+            }
+
+            StaffText* staffText = new StaffText(score);
+            QString text = QString("x%1").arg(repeatCount);
+            staffText->setPlainText(text);
+            staffText->setTrack(0);
+            segment->add(staffText);
+        }
         if (const std::optional<Ending>& ending = readingList.status().at(i).ending) {
             addVolta(score, m, ending.value());
         }
