@@ -38,6 +38,7 @@ private slots:
       void tefChord_C_D() { tefReadTest("chord_C_D"); }
       void tefCmaj_alternatives() { tefReadTest("cmaj_alternatives"); }
       void tefDynamic() { tefReadTest("dynamic"); }
+      void tefFingerings_1() { tefReadTest("fingerings_1"); }
       void tefGaps_1() { tefReadTest("gaps_1"); }
       void tefGaps_2() { tefReadTest("gaps_2"); }
       void tefGrace_1() { tefReadTest("grace_1"); }
