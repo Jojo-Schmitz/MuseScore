@@ -21,16 +21,23 @@
  */
 #pragma once
 
+#include <optional>
 #include <vector>
 
 #include "importtef.h"
 
 namespace tabledit {
+struct Ending {
+    int duration { 1 };
+    int number { 1 };
+};
+
 struct MeasureStatus
 {
     bool barlineDouble { false };
     bool barlineEnd { false };
-    int ending { 0 };
+    std::optional<Ending> ending;
+    int repeatCount { 0 };
     bool repeatEnd { false };
     bool repeatStart { false };
     bool isRegular();

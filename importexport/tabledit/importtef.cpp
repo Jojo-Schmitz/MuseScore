@@ -31,6 +31,7 @@
 #include "libmscore/clef.h"
 #include "libmscore/durationtype.h"
 #include "libmscore/excerpt.h"
+#include "libmscore/fingering.h"
 #include "libmscore/keysig.h"
 #include "libmscore/measure.h"
 #include "libmscore/measurebase.h"
@@ -44,6 +45,7 @@
 #include "libmscore/textframe.h"
 #include "libmscore/tie.h"
 #include "libmscore/timesig.h"
+#include "libmscore/volta.h"
 
 using namespace Ms;
 
@@ -241,20 +243,55 @@ static void connectTie(Chord* chord, Note* note)
     }
 }
 
-static void addNoteToChord(Chord* chord, int track, int pitch, int fret, int string, bool tie,
-                           QColor color)
+static QString fingeringTextLH(int leftFinger)
+{
+    switch (leftFinger) {
+    case 0: return "0";
+    case 1: return "1";
+    case 2: return "2";
+    case 3: return "3";
+    case 4: return "4";
+    default: return "invalid"; // shouldn't happen
+    }
+}
+
+static QString fingeringTextRH(int rightFinger)
+{
+    switch (rightFinger) {
+    case 0: return "p";
+    case 1: return "i";
+    case 2: return "m";
+    case 3: return "a";
+    case 4: return "c";
+    default: return "invalid"; // shouldn't happen
+    }
+}
+
+static void addNoteToChord(Chord* chord, const TefNote* tefNote, int pitch, QColor color)
 {
     // qDebug("pitch %d", pitch);
     Note* note = new Note(chord->score());
     if (note) {
-        note->setTrack(track);
+        note->setTrack(chord->track());
         note->setPitch(pitch);
         note->setTpcFromPitch();
-        note->setFret(fret);
-        note->setString(string);
+        note->setFret(tefNote->fret);
+        note->setString(tefNote->string - 1);
         note->setColor(color);
-        if (tie) {
+        if (tefNote->tie) {
             connectTie(chord, note);
+        }
+        if (tefNote->fingeringLH) {
+            Fingering* fi = new Fingering(chord->score());
+            QString finger { fingeringTextLH(tefNote->fingeringLH - 1) };
+            fi->setPlainText(finger);
+            note->add(fi);
+        }
+        if (tefNote->fingeringRH) {
+            Fingering* fi = new Fingering(chord->score());
+            QString finger { fingeringTextRH(tefNote->fingeringRH - 1) };
+            fi->setPlainText(finger);
+            note->add(fi);
         }
         chord->add(note);
     }
@@ -294,6 +331,35 @@ static Rest* addRest(Segment* segment, int track, TDuration tDuration, Fraction 
         segment->add(rest);
     }
     return rest;
+}
+
+static void addVolta(Score* score, Measure* measure, const Ending& ending)
+{
+    constexpr int voltaTrackIdx = 0;
+
+    Measure* endMeasure = measure;
+    for (int countdown = ending.duration - 1; countdown > 0; countdown--) {
+        Measure* next = endMeasure->nextMeasure();
+        if (!next) {
+            qDebug("Ending at TBD specifies non-existent end measure.");
+            return;
+        }
+        endMeasure = next;
+    }
+
+    Volta* volta = new Volta(score);
+    volta->setTrack(voltaTrackIdx);
+    volta->setTick(measure->tick());
+    volta->setTick2(endMeasure->endTick());
+    volta->setVisible(true);
+    volta->setEndings({ ending.number });
+    if (ending.number == 1) {
+        volta->setVoltaType(Volta::Type::CLOSED);
+    }
+    QString text;
+    text += QString("%1").arg(ending.number);
+    volta->setText(text);
+    score->addElement(volta);
 }
 
 void TablEdit::createContents(const MeasureHandler& measureHandler)
@@ -397,7 +463,7 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
                             int pitch = 96 - instrument.tuning.at(note->string - stringOffset - 1) + note->fret;
                             // qDebug("      -> string %d fret %d pitch %d", note->string, note->fret, pitch);
                             // note TableEdit's strings start at 1, MuseScore's at 0
-                            addNoteToChord(chord, track, pitch, note->fret, note->string - 1, note->tie, toColor(voice));
+                            addNoteToChord(chord, note, pitch, toColor(voice));
                             if (note->hasGrace) {
                                 // todo fix magical constant 96 and code duplication
                                 int gracePitch = 96 - instrument.tuning.at(/* todo */ note->string - stringOffset - 1) + note->graceFret;
@@ -606,6 +672,24 @@ void TablEdit::createRepeats()
     for (size_t i = 0; i < tefMeasures.size(); ++i) {
         m->setRepeatStart(readingList.status().at(i).repeatStart);
         m->setRepeatEnd(readingList.status().at(i).repeatEnd);
+        const int repeatCount { readingList.status().at(i).repeatCount };
+        if (repeatCount > 2) {
+            m->setRepeatCount(repeatCount);
+            Segment* segment { m->getSegment(SegmentType::ChordRest, m->endTick()) };
+            if (!segment) {
+                qDebug("error: no segment");
+                continue;
+            }
+
+            StaffText* staffText = new StaffText(score);
+            QString text = QString("x%1").arg(repeatCount);
+            staffText->setPlainText(text);
+            staffText->setTrack(0);
+            segment->add(staffText);
+        }
+        if (const std::optional<Ending>& ending = readingList.status().at(i).ending) {
+            addVolta(score, m, ending.value());
+        }
         m = m->nextMeasure();
     }
     if (readingList.status().back().barlineEnd) {
@@ -889,7 +973,7 @@ void TablEdit::readTefContents()
         uint8_t byte4 = readUInt8();
         /* uint8_t byte5 = */ readUInt8();
         /* uint8_t byte6 = */ readUInt8();
-        /* uint8_t byte7 = */ readUInt8();
+        uint8_t byte7 = readUInt8();
         /* uint8_t byte8 = */ readUInt8();
         TefNote note;
         note.position = (offset >> 3) / totalNumberOfStrings;
@@ -917,6 +1001,9 @@ void TablEdit::readTefContents()
                 note.hasGrace = true;
                 //qDebug("graceEffect %d graceFret %d", note.graceEffect, note.graceFret);
             }
+            note.fingeringLH = (byte7 & 0x1F) % 6;
+            note.fingeringRH = (byte7 & 0x1F) / 6;
+            qDebug("fingeringLH %d fingeringRH %d", note.fingeringLH, note.fingeringRH);
             tefContents.push_back(note);
         } else if (noteRestMarker == 0x39) {
             TefTextMarker tefTextMarker;

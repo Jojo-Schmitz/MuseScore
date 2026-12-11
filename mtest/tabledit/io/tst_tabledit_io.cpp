@@ -38,6 +38,7 @@ private slots:
       void tefChord_C_D() { tefReadTest("chord_C_D"); }
       void tefCmaj_alternatives() { tefReadTest("cmaj_alternatives"); }
       void tefDynamic() { tefReadTest("dynamic"); }
+      void tefFingerings_1() { tefReadTest("fingerings_1"); }
       void tefGaps_1() { tefReadTest("gaps_1"); }
       void tefGaps_2() { tefReadTest("gaps_2"); }
       void tefGrace_1() { tefReadTest("grace_1"); }
@@ -71,6 +72,10 @@ private slots:
       void tefReading_list_6() { tefReadTest("reading_list_6"); }
       void tefReading_list_7() { tefReadTest("reading_list_7"); }
       void tefReading_list_8() { tefReadTest("reading_list_8"); }
+      void tefReading_list_9() { tefReadTest("reading_list_9"); }
+      void tefReading_list_10() { tefReadTest("reading_list_10"); }
+      void tefReading_list_11() { tefReadTest("reading_list_11"); }
+      void tefReading_list_12() { tefReadTest("reading_list_12"); }
       void tefReading_list_13() { tefReadTest("reading_list_13"); }
       void tefReading_list_14() { tefReadTest("reading_list_14"); }
       void tefRests_dotted() { tefReadTest("rests_dotted"); }
