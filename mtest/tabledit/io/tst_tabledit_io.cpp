@@ -57,6 +57,7 @@ private slots:
       void tefMeasure_invalid_length_2() { tefReadTest("measure_invalid_length_2"); }
       void tefMeasure_invalid_length_3() { tefReadTest("measure_invalid_length_3"); }
       void tefMetadata() { tefReadTest("metadata"); }
+      void tefMulti_track_frets() { tefReadTest("multi_track_frets"); }
       void tefMulti_track_rests() { tefReadTest("multi_track_rests"); }
       void tefNotes_dotted() { tefReadTest("notes_dotted"); }
       void tefNotes_normal() { tefReadTest("notes_normal"); }
@@ -84,6 +85,11 @@ private slots:
       void tefStaff_text_2() { tefReadTest("staff_text_2"); }
       void tefTie_1() { tefReadTest("tie_1"); }
       void tefTie_2() { tefReadTest("tie_2"); }
+      void tefTie_3() { tefReadTest("tie_3"); }
+#if 0
+// generate reference file and enable when issue #32769 has been solved
+      void tefTie_4() { tefReadTest("tie_4"); }
+#endif
       void tefTime_signatures() { tefReadTest("time_signatures"); }
       void tefTime_signatures_2() { tefReadTest("time_signatures_2"); }
       void tefTime_signatures_3() { tefReadTest("time_signatures_3"); }
