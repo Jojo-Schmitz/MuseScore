@@ -28,6 +28,8 @@
 #include "readinglist.h"
 #include "tuplethandler.h"
 
+#include "libmscore/arpeggio.h"
+#include "libmscore/articulation.h"
 #include "libmscore/box.h"
 #include "libmscore/chord.h"
 #include "libmscore/clef.h"
@@ -36,8 +38,10 @@
 #include "libmscore/fingering.h"
 #include "libmscore/glissando.h"
 #include "libmscore/keysig.h"
+#include "libmscore/letring.h"
 #include "libmscore/measure.h"
 #include "libmscore/measurebase.h"
+#include "libmscore/note.h"
 #include "libmscore/part.h"
 #include "libmscore/rest.h"
 #include "libmscore/slur.h"
@@ -476,7 +480,7 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
                                 int gracePitch = 96 - instrument.tuning.at(note->string - stringOffset - 1) + note->graceFret;
                                 addGraceNotesToChord(chord, gracePitch, note->graceFret, note->string - stringOffset - 1, toColor(voice));
                             }
-                            if (mn && (note->simpleEffect || note->complexEffect)) {
+                            if (mn && (note->effect() != EffectType::NONE || note->combinationEffect() != EffectType::NONE)) {
                                 effectMap.insert({ note, mn });
                             }
                         }
@@ -493,7 +497,7 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
 
 // adapted copy of GPConverter::addContinuousSlideHammerOn()
 
-static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNote* const, Note*>& _slideHammerOnMap)
+static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNote* const, Note*>& effectMap)
 {
     auto searchEndNote = [] (Note* start) -> Note* {
         ChordRest* nextCr;
@@ -550,21 +554,19 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
         return nextChord->upNote();
     };
 
-    std::unordered_map<Note*, Slur*> legatoSlides;
     std::unordered_map<Note*, Slur*> hammerOnPullOffs;
     std::unordered_set<Chord*> hammerOnInChord;
-    for (const auto& slide : _slideHammerOnMap) {
+    for (const auto& slide : effectMap) {
         const TefNote* const tefNote { slide.first };
         Note* startNote = slide.second;
         //qDebug("has effect: tefNote %p simple %d complex %d startNote %p tick %s track %zu",
         //     slide.first, tefNote->simpleEffect, tefNote->complexEffect,
         //     startNote, qPrintable(startNote->tick().toString().toQString()), startNote->track());
-        if (!(tefNote->simpleEffect == 1
-              || tefNote->simpleEffect == 2
-              || (tefNote->complexEffect & 0xF0) == 0x10
-              || (tefNote->complexEffect & 0xF0) == 0x20
-              || tefNote->simpleEffect == 3)) {
-            qDebug("unsupported effect: simple %d complex %d", tefNote->simpleEffect, tefNote->complexEffect);
+        if (!(tefNote->effect() == EffectType::HAMMER_ON
+              || tefNote->effect() == EffectType::PULL_OFF
+              || tefNote->combinationEffect() == EffectType::HAMMER_ON
+              || tefNote->combinationEffect() == EffectType::PULL_OFF
+              || tefNote->effect() == EffectType::SLIDE)) {
             continue;
         }
 
@@ -579,7 +581,7 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
         int track = startNote->track();
 
         /// Layout info
-        if (tefNote->simpleEffect == 3) {
+        if (tefNote->effect() == EffectType::SLIDE) {
             Glissando* gl = new Glissando(_score);
             gl->setAnchor(Spanner::Anchor::NOTE);
             gl->setStartElement(startNote);
@@ -594,15 +596,14 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
             _score->addElement(gl);
         }
 
-        if (tefNote->simpleEffect == 1 || tefNote->simpleEffect == 2
-            || (tefNote->complexEffect & 0xF0) == 0x10 || (tefNote->complexEffect & 0xF0) == 0x20) {
+        if (tefNote->effect() == EffectType::HAMMER_ON || tefNote->effect() == EffectType::PULL_OFF
+            || tefNote->combinationEffect() == EffectType::HAMMER_ON || tefNote->combinationEffect() == EffectType::PULL_OFF) {
             Chord* startChord = startNote->chord();
             if (hammerOnInChord.find(startChord) != hammerOnInChord.end()) {
                 continue;
             }
             QString hammerOnPullOffText = (tefNote->simpleEffect == 1 || (tefNote->complexEffect & 0xF0) == 0x10) ? "H" : "P";
 
-#if 1
             // MuseScore Evolution does not support hammer-on / pull-off as distinct types
             // todo: approach by using slur plus staff text
             if (hammerOnPullOffs.count(startNote) == 0) {
@@ -636,14 +637,144 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
                 hammerOnPullOffs.erase(startNote);
                 hammerOnPullOffs[endNote] = hammerOnPullOff;
             }
-#endif
+        }
+    }
+}
+
+static void addHarmonics(const std::map<const TefNote* const, Note*>& effectMap)
+{
+    const auto addHarmonicText = [](Note* msNote, const char* text) {
+        msNote->setHeadGroup(NoteHead::Group::HEAD_DIAMOND);
+        Segment* segment = msNote->chord()->segment();
+        StaffText* staffText = new StaffText(msNote->score());
+        staffText->setPlainText(QString { text });
+        staffText->setTrack(msNote->chord()->track());
+        segment->add(staffText);
+    };
+
+    for (const auto& slide : effectMap) {
+        const TefNote* const tefNote { slide.first };
+
+        Note* msNote = slide.second;
+        if (tefNote->effect() == EffectType::NATURAL_HARMONIC
+            || tefNote->combinationEffect() == EffectType::NATURAL_HARMONIC) {
+            addHarmonicText(msNote, "N.H.");
+        }
+        if (tefNote->effect() == EffectType::ARTIFICIAL_HARMONIC
+            || tefNote->combinationEffect() == EffectType::ARTIFICIAL_HARMONIC) {
+            addHarmonicText(msNote, "A.H.");
+        }
+    }
+}
+
+// return all chords in the same staff as a given note
+// ordered from lowest to highest track
+
+static std::vector<Chord*> allChordsInStaff(const Note* const msNote)
+{
+    std::vector<Chord*> allChords;
+    int staffIdx { msNote->track() / VOICES };
+    int firstTrack { staffIdx* VOICES };
+    Segment* segment { msNote->chord()->segment() };
+    for (auto track = firstTrack; track < firstTrack + VOICES; ++track) {
+        Element* element { segment->element(track) };
+        if (element && element->isChord()) {
+            Chord* chord { toChord(element) };
+            allChords.push_back(chord);
+        }
+    }
+    return allChords;
+}
+
+// arpeggios are down when they start at the note at the highest string
+// (which has the lowest string number)
+
+static bool isDown(const Note* const msNote)
+{
+    Note* noteOnHighestString { nullptr };
+    for (const Chord* const chord : allChordsInStaff(msNote)) {
+        for (Note* note : chord->notes()) {
+            if (noteOnHighestString) {
+                if (note->string() < noteOnHighestString->string()) {
+                    noteOnHighestString = note;
+                }
+            } else {
+                noteOnHighestString = note;
+            }
+        }
+    }
+    return msNote == noteOnHighestString;
+}
+
+static void addArpeggio(const Note* const msNote)
+{
+    std::vector<Chord*> allChords { allChordsInStaff(msNote) };
+    if (allChords.empty()) {
+        return;
+    }
+    Chord* firstChord { allChords.at(0) };
+    if (firstChord->arpeggio()) {
+        return;
+    }
+
+    Arpeggio* a = new Arpeggio(firstChord->score());
+    int firstChordIdx { firstChord->track() };
+    int lastChordIdx { allChords.at(allChords.size() - 1)->track() };
+    int span { static_cast<int>(lastChordIdx - firstChordIdx + 1) };
+    a->setSpan(span);
+    a->setArpeggioType(isDown(msNote) ? ArpeggioType::DOWN : ArpeggioType::NORMAL);
+    firstChord->add(a);
+}
+static void addSingleNoteEffects(Score* score, const std::map<const TefNote* const, Note*>& effectMap)
+{
+    for (const auto& effect : effectMap) {
+        const TefNote* const tefNote { effect.first };
+        Note* msNote { effect.second };
+        const EffectType primary { tefNote->effect() };
+        const EffectType combination { tefNote->combinationEffect() };
+        //qDebug("note %p tick %d track %zu effect %d combination %d",
+        //     msNote, msNote->tick().ticks(), msNote->track(), primary, combination);
+        if (primary == EffectType::BRUSH
+            || combination == EffectType::BRUSH
+            || primary == EffectType::RASGUEADO
+            || combination == EffectType::ROLL
+            || primary == EffectType::ROLL_ARPEGGIO) {
+            addArpeggio(msNote);
+        }
+        if (primary == EffectType::MUTED
+            || primary == EffectType::DEAD_NOTE
+            || combination == EffectType::DEAD_NOTE) {
+            // do not distinguish between muted and dead note
+            // current implementation results in "X" in both staves
+            msNote->setHeadGroup(NoteHead::Group::HEAD_CROSS);
+            //msNote->setDeadNote(true); // MuseScore Evolution apparently does not support this
+        }
+        if (primary == EffectType::RINGING_NOTE
+            || combination == EffectType::RINGING_NOTE) {
+            LetRing* lr = new LetRing(score);
+            lr->setTrack(msNote->track());
+            lr->setTick(msNote->tick());
+            lr->setTick2(msNote->tick() + 2 * msNote->chord()->ticks());
+            score->addSpanner(lr);
+        } else if (primary == EffectType::STACCATO) {
+            Chord* chord { toChord(msNote->parent()) };
+            Articulation* na = new Articulation(score);
+            const SymId articSym { SymId::articStaccatoAbove };
+            na->setSymId(articSym);
+            if (!chord->hasArticulation(na)) {
+                chord->add(na);
+            } else {
+                delete na;
+            }
         }
     }
 }
 
 void TablEdit::createEffects()
 {
+    addSingleNoteEffects(score, effectMap);
     addContinuousSlideHammerOn(score, effectMap);
+    addHarmonics(effectMap);
 }
 
 void TablEdit::createLinkedTabs()
@@ -661,7 +792,7 @@ void TablEdit::createLinkedTabs()
             StaffTypes::TAB_4SIMPLE,
             StaffTypes::TAB_5SIMPLE,
             StaffTypes::TAB_6SIMPLE,
-            /* MuseScore 3.x does not support the following staff types
+            /* MuseScore Evolution does not support the following staff types
             StaffTypes::TAB_7SIMPLE,
             StaffTypes::TAB_8SIMPLE,
             StaffTypes::TAB_9SIMPLE,
