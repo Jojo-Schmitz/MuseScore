@@ -19,6 +19,8 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+#include <unordered_set>
+
 #include <QtGlobal>
 
 #include "importtef.h"
@@ -32,11 +34,13 @@
 #include "libmscore/durationtype.h"
 #include "libmscore/excerpt.h"
 #include "libmscore/fingering.h"
+#include "libmscore/glissando.h"
 #include "libmscore/keysig.h"
 #include "libmscore/measure.h"
 #include "libmscore/measurebase.h"
 #include "libmscore/part.h"
 #include "libmscore/rest.h"
+#include "libmscore/slur.h"
 #include "libmscore/staff.h"
 #include "libmscore/stafftext.h"
 #include "libmscore/stringdata.h"
@@ -267,7 +271,7 @@ static QString fingeringTextRH(int rightFinger)
     }
 }
 
-static void addNoteToChord(Chord* chord, const TefNote* tefNote, int stringOffset, int pitch, QColor color,
+static Note* addNoteToChord(Chord* chord, const TefNote* tefNote, int stringOffset, int pitch, QColor color,
                            std::vector<Note*>& tiedNotes)
 {
     // qDebug("pitch %d", pitch);
@@ -296,6 +300,7 @@ static void addNoteToChord(Chord* chord, const TefNote* tefNote, int stringOffse
         }
         chord->add(note);
     }
+    return note;
 }
 
 static void addGraceNotesToChord(Chord* chord, int pitch, int fret, int string, QColor color)
@@ -465,11 +470,14 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
                             int pitch = 96 - instrument.tuning.at(note->string - stringOffset - 1) + note->fret;
                             // qDebug("      -> string %d fret %d pitch %d", note->string, note->fret, pitch);
                             // note TableEdit's strings start at 1, MuseScore's at 0
-                            addNoteToChord(chord, note, stringOffset, pitch, toColor(voice), tiedNotes);
+                            Note* mn { addNoteToChord(chord, note, stringOffset, pitch, toColor(voice), tiedNotes) };
                             if (note->hasGrace) {
                                 // todo fix magical constant 96 and code duplication
                                 int gracePitch = 96 - instrument.tuning.at(note->string - stringOffset - 1) + note->graceFret;
                                 addGraceNotesToChord(chord, gracePitch, note->graceFret, note->string - stringOffset - 1, toColor(voice));
+                            }
+                            if (mn && (note->simpleEffect || note->complexEffect)) {
+                                effectMap.insert({ note, mn });
                             }
                         }
                         tupletHandler.addCr(measure, chord);
@@ -481,6 +489,161 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
             connectTie(note->chord(), note);
         }
     }
+}
+
+// adapted copy of GPConverter::addContinuousSlideHammerOn()
+
+static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNote* const, Note*>& _slideHammerOnMap)
+{
+    auto searchEndNote = [] (Note* start) -> Note* {
+        ChordRest* nextCr;
+        if (toChord(start->parent())->ChordRest::isGrace()) {
+            //! this case when start note is a grace note so end note can be next note in grace notes
+            //! or parent note of grace notes
+            Chord* startChord =  toChord(start->parent());
+
+            Chord* parentGrace = toChord(start->parent()->parent());
+
+            auto it = parentGrace->graceNotes().begin();
+            for (; it != parentGrace->graceNotes().end(); ++it) {
+                if (*it == startChord) {
+                    break;
+                }
+            }
+
+            if (it == parentGrace->graceNotes().end()) {
+                nextCr = nullptr;
+            } else if (std::next(it) == parentGrace->graceNotes().end()) {
+                nextCr = parentGrace;
+            } else {
+                nextCr = *(++it);
+            }
+        } else {
+            Segment* nextSegment = start->chord()->segment()->next1();
+            if (!nextSegment) {
+                return nullptr;
+            }
+            nextCr = nextSegment->nextChordRest(start->track());
+            if (!nextCr) {
+                return nullptr;
+            }
+
+            if (nextCr->isChord() && !toChord(nextCr)->graceNotes().empty()) {
+                nextCr = toChord(nextCr)->graceNotes().front();
+            }
+        }
+
+        if (!nextCr) {
+            return nullptr;
+        }
+
+        if (!nextCr->isChord()) {
+            return nullptr;
+        }
+        auto nextChord = toChord(nextCr);
+        for (auto note : nextChord->notes()) {
+            if (note->string() == start->string() /* && (note->harmonic() == start->harmonic()) */) {
+                return note;
+            }
+        }
+
+        return nextChord->upNote();
+    };
+
+    std::unordered_map<Note*, Slur*> legatoSlides;
+    std::unordered_map<Note*, Slur*> hammerOnPullOffs;
+    std::unordered_set<Chord*> hammerOnInChord;
+    for (const auto& slide : _slideHammerOnMap) {
+        const TefNote* const tefNote { slide.first };
+        Note* startNote = slide.second;
+        //qDebug("has effect: tefNote %p simple %d complex %d startNote %p tick %s track %zu",
+        //     slide.first, tefNote->simpleEffect, tefNote->complexEffect,
+        //     startNote, qPrintable(startNote->tick().toString().toQString()), startNote->track());
+        if (!(tefNote->simpleEffect == 1
+              || tefNote->simpleEffect == 2
+              || (tefNote->complexEffect & 0xF0) == 0x10
+              || (tefNote->complexEffect & 0xF0) == 0x20
+              || tefNote->simpleEffect == 3)) {
+            qDebug("unsupported effect: simple %d complex %d", tefNote->simpleEffect, tefNote->complexEffect);
+            continue;
+        }
+
+        Note* endNote = searchEndNote(startNote);
+        if (!endNote || startNote->string() == -1 || startNote->fret() == endNote->fret()) {
+            //mistake in GP: such kind od slides shouldn't exist
+            continue;
+        }
+
+        Fraction startTick = startNote->chord()->tick();
+        Fraction endTick = endNote->chord()->tick();
+        int track = startNote->track();
+
+        /// Layout info
+        if (tefNote->simpleEffect == 3) {
+            Glissando* gl = new Glissando(_score);
+            gl->setAnchor(Spanner::Anchor::NOTE);
+            gl->setStartElement(startNote);
+            gl->setTrack(track);
+            gl->setTick(startTick);
+            gl->setTick2(endNote->chord()->tick());
+            gl->setEndElement(endNote);
+            gl->setParent(startNote);
+            //gl->setText("Sl"); // apparently no effect
+            gl->setGlissandoType(GlissandoType::STRAIGHT);
+            // gl->setGlissandoStyle(startNote->part()->instrument(startTick)->glissandoStyle()); // todo (?) class Ms::Instrument’ has no member named ‘glissandoStyle
+            _score->addElement(gl);
+        }
+
+        if (tefNote->simpleEffect == 1 || tefNote->simpleEffect == 2
+            || (tefNote->complexEffect & 0xF0) == 0x10 || (tefNote->complexEffect & 0xF0) == 0x20) {
+            Chord* startChord = startNote->chord();
+            if (hammerOnInChord.find(startChord) != hammerOnInChord.end()) {
+                continue;
+            }
+            QString hammerOnPullOffText = (tefNote->simpleEffect == 1 || (tefNote->complexEffect & 0xF0) == 0x10) ? "H" : "P";
+
+#if 1
+            // MuseScore Evolution does not support hammer-on / pull-off as distinct types
+            // todo: approach by using slur plus staff text
+            if (hammerOnPullOffs.count(startNote) == 0) {
+                Slur* hammerOnPullOff = new Slur(_score);
+                hammerOnPullOff->setTrack(startNote->track());
+                hammerOnPullOff->setTick(startNote->tick());
+                hammerOnPullOff->setTick2(endNote->tick());
+                hammerOnPullOff->setStartElement(startChord);
+                hammerOnPullOff->setEndElement(endNote->chord());
+                _score->addElement(hammerOnPullOff);
+                hammerOnPullOffs[endNote] = hammerOnPullOff;
+                hammerOnInChord.insert(startChord);
+                //
+                Measure* m { startChord->measure() };
+                Segment* segment { m->getSegment(SegmentType::ChordRest, (startNote->tick() + endNote->tick()) / 2) };
+                if (!segment) {
+                    qDebug("error: no segment");
+                    continue;
+                }
+
+                StaffText* staffText = new StaffText(_score);
+                QString text = QString(hammerOnPullOffText);
+                staffText->setPlainText(text);
+                staffText->setTrack(startNote->track());
+                segment->add(staffText);
+                //
+            } else {
+                Slur* hammerOnPullOff = hammerOnPullOffs[startNote];
+                hammerOnPullOff->setTick2(endTick);
+                hammerOnPullOff->setEndElement(endNote->chord());
+                hammerOnPullOffs.erase(startNote);
+                hammerOnPullOffs[endNote] = hammerOnPullOff;
+            }
+#endif
+        }
+    }
+}
+
+void TablEdit::createEffects()
+{
+    addContinuousSlideHammerOn(score, effectMap);
 }
 
 void TablEdit::createLinkedTabs()
@@ -775,6 +938,7 @@ void TablEdit::createScore()
     createMeasures(measureHandler);
     createNotesFrame();
     createContents(measureHandler);
+    createEffects();
     fillGapsInFirstVoices(score);
     createRepeats();
     createTexts();
@@ -976,7 +1140,7 @@ void TablEdit::readTefContents()
         uint8_t byte2 = readUInt8();
         uint8_t byte3 = readUInt8();
         uint8_t byte4 = readUInt8();
-        /* uint8_t byte5 = */ readUInt8();
+        uint8_t byte5 = readUInt8();
         /* uint8_t byte6 = */ readUInt8();
         uint8_t byte7 = readUInt8();
         /* uint8_t byte8 = */ readUInt8();
@@ -1008,7 +1172,10 @@ void TablEdit::readTefContents()
             }
             note.fingeringLH = (byte7 & 0x1F) % 6;
             note.fingeringRH = (byte7 & 0x1F) / 6;
-            qDebug("fingeringLH %d fingeringRH %d", note.fingeringLH, note.fingeringRH);
+            //qDebug("fingeringLH %d fingeringRH %d", note.fingeringLH, note.fingeringRH);
+            note.simpleEffect = byte3 & 0x0F;
+            note.complexEffect = byte5;
+            //qDebug("simpleEffect %d complexEffect %d", note.simpleEffect, note.complexEffect);
             tefContents.push_back(note);
         } else if (noteRestMarker == 0x39) {
             TefTextMarker tefTextMarker;
@@ -1017,6 +1184,10 @@ void TablEdit::readTefContents()
             tefTextMarker.index = static_cast<int>((byte3 << 8) + byte2);
             // qDebug("text marker %d", tefTextMarker.index);
             tefTextMarkers.push_back(tefTextMarker);
+        } else if (noteRestMarker == 0x3D) {
+            //qDebug("connection");
+        } else {
+            qDebug("not supported %d", noteRestMarker);
         }
         offset = readUInt32();
     }
