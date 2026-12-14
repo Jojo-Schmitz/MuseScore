@@ -5531,7 +5531,7 @@ By verstek sal hulle so geplaas word dat hulle regtereinde op dieselfde vlak is.
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
+        <source>Export with custom background color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

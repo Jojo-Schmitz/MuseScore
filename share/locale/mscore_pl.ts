@@ -5531,8 +5531,8 @@ Domyślnie zostaną one umieszczone tak, aby ich prawy koniec znajdował się na
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
-        <translation>Eksportuj z niestandardowym kolorem tła</translation>
+        <source>Export with custom background color:</source>
+        <translation>Eksportuj z niestandardowym kolorem tła:</translation>
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="389"/>
@@ -21416,7 +21416,7 @@ zakończone niepowodzeniem: %2.</translation>
     <message>
         <location filename="../../libmscore/stafftype.cpp" line="1351"/>
         <source>Standard</source>
-        <translation>Standardowy</translation>
+        <translation>Standardowa</translation>
     </message>
     <message>
         <location filename="../../libmscore/stafftype.cpp" line="1353"/>

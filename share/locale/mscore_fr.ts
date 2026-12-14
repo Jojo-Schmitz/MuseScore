@@ -5434,8 +5434,8 @@ Par défaut, elles seront palcées à droite et au même niveau. Cochez cette ca
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
-        <translation>Couleur d&apos;arrière-plan personnalisée</translation>
+        <source>Export with custom background color:</source>
+        <translation>Couleur d&apos;arrière-plan personnalisée :</translation>
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="389"/>

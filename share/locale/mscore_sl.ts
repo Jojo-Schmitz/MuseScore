@@ -5434,7 +5434,7 @@ Privzeta je takšna postavitev, da je so poravnani na desni rob. S tem označnim
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
+        <source>Export with custom background color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

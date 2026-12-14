@@ -5434,7 +5434,7 @@ Som standard placeres de højrestillet på samme niveau. Brug dette afkrydsnings
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
+        <source>Export with custom background color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

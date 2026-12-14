@@ -5438,7 +5438,7 @@ Ve výchozím nastavení jsou umístěny tak, aby jejich pravé okraje byly na s
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
+        <source>Export with custom background color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

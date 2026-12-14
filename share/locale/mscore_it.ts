@@ -5434,8 +5434,8 @@ Per impostazione predefinita, saranno posizionate in modo tale che la loro estre
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
-        <translation>Esporta con un colore di sfondo</translation>
+        <source>Export with custom background color:</source>
+        <translation>Esporta con un colore di sfondo:</translation>
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="389"/>

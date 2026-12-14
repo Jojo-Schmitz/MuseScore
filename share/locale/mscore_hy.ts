@@ -5469,7 +5469,7 @@ By default, they will be placed such as that their right end are at the same lev
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
+        <source>Export with custom background color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

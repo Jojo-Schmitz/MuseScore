@@ -5435,7 +5435,7 @@ Por padrão, eles serão posicionados de tal forma que seus limites à direita e
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
+        <source>Export with custom background color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

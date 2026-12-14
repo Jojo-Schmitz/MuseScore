@@ -5434,8 +5434,8 @@ Per Voreinstellung werden sie so platziert, dass ihre rechten Kanten auf gleiche
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="376"/>
-        <source>Export with custom background color</source>
-        <translation>Mit benutzerdefiertem Hintergrund exportieren</translation>
+        <source>Export with custom background color:</source>
+        <translation>Mit benutzerdefiertem Hintergrund exportieren:</translation>
     </message>
     <message>
         <location filename="../../mscore/exportdialog.ui" line="389"/>
