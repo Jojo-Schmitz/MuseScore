@@ -6999,7 +6999,7 @@ void MusicXMLParserPass2::duration(Fraction& dura)
       if (elementText.toInt() > 0)
             dura = _pass1.calcTicks(elementText.toInt(), _divs, &_e);
       else
-            _logger->logError(QString("illegal duration %1").arg(dura.print()), &_e);
+            _logger->logError(QString("illegal duration %1").arg(elementText), &_e);
       //qDebug("duration %s valid %d", qPrintable(dura.print()), dura.isValid());
       }
 
