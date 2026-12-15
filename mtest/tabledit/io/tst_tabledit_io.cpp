@@ -38,6 +38,13 @@ private slots:
       void tefChord_C_D() { tefReadTest("chord_C_D"); }
       void tefCmaj_alternatives() { tefReadTest("cmaj_alternatives"); }
       void tefDynamic() { tefReadTest("dynamic"); }
+      void tefEffect_arpeggio_like() { tefReadTest("effect_arpeggio_like"); }
+      void tefEffects_1() { tefReadTest("effects_1"); }
+      void tefEffects_2() { tefReadTest("effects_2"); }
+      void tefEffects_3() { tefReadTest("effects_3"); }
+      void tefEffects_4() { tefReadTest("effects_4"); }
+      void tefEffects_5() { tefReadTest("effects_5"); }
+      void tefEffects_combination() { tefReadTest("effects_combination"); }
       void tefFingerings_1() { tefReadTest("fingerings_1"); }
       void tefGaps_1() { tefReadTest("gaps_1"); }
       void tefGaps_2() { tefReadTest("gaps_2"); }
