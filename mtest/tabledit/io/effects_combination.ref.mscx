@@ -242,19 +242,6 @@
             <linkedMain/>
             </BarLine>
           </voice>
-        <voice/>
-        <voice/>
-        <voice>
-          <Spanner type="LetRing">
-            <prev>
-              <location>
-                <staves>1</staves>
-                <voices>-3</voices>
-                <measures>-1</measures>
-                </location>
-              </prev>
-            </Spanner>
-          </voice>
         </Measure>
       <Measure>
         <voice>
@@ -364,8 +351,6 @@
               </LetRing>
             <next>
               <location>
-                <staves>-1</staves>
-                <voices>3</voices>
                 <measures>1</measures>
                 </location>
               </next>
@@ -405,13 +390,30 @@
         </Measure>
       <Measure>
         <voice>
+          <Spanner type="LetRing">
+            <prev>
+              <location>
+                <measures>-1</measures>
+                </location>
+              </prev>
+            </Spanner>
           <Chord>
             <linked>
               </linked>
             <durationType>half</durationType>
+            <Spanner type="Slur">
+              <Slur>
+                <linked>
+                  </linked>
+                </Slur>
+              <next>
+                <location>
+                  <fractions>1/2</fractions>
+                  </location>
+                </next>
+              </Spanner>
             <Note>
               <linked>
-                <indexDiff>1</indexDiff>
                 </linked>
               <pitch>40</pitch>
               <tpc>18</tpc>
@@ -423,6 +425,13 @@
             <linked>
               </linked>
             <durationType>half</durationType>
+            <Spanner type="Slur">
+              <prev>
+                <location>
+                  <fractions>-1/2</fractions>
+                  </location>
+                </prev>
+              </Spanner>
             <Note>
               <linked>
                 </linked>

@@ -609,6 +609,7 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
             if (hammerOnPullOffs.count(startNote) == 0) {
                 Slur* hammerOnPullOff = new Slur(_score);
                 hammerOnPullOff->setTrack(startNote->track());
+                hammerOnPullOff->setTrack2(endNote->track());
                 hammerOnPullOff->setTick(startNote->tick());
                 hammerOnPullOff->setTick2(endNote->tick());
                 hammerOnPullOff->setStartElement(startChord);
@@ -633,6 +634,7 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
             } else {
                 Slur* hammerOnPullOff = hammerOnPullOffs[startNote];
                 hammerOnPullOff->setTick2(endTick);
+                hammerOnPullOff->setTrack2(endNote->track());
                 hammerOnPullOff->setEndElement(endNote->chord());
                 hammerOnPullOffs.erase(startNote);
                 hammerOnPullOffs[endNote] = hammerOnPullOff;
@@ -753,6 +755,7 @@ static void addSingleNoteEffects(Score* score, const std::map<const TefNote* con
             || combination == EffectType::RINGING_NOTE) {
             LetRing* lr = new LetRing(score);
             lr->setTrack(msNote->track());
+            lr->setTrack2(msNote->track());
             lr->setTick(msNote->tick());
             lr->setTick2(msNote->tick() + 2 * msNote->chord()->ticks());
             score->addSpanner(lr);

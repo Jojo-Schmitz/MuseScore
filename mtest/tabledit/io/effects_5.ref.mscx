@@ -239,52 +239,6 @@
               </prev>
             </Spanner>
           </voice>
-        <voice/>
-        <voice/>
-        <voice>
-          <Spanner type="LetRing">
-            <prev>
-              <location>
-                <staves>1</staves>
-                <voices>-3</voices>
-                <measures>-1</measures>
-                </location>
-              </prev>
-            </Spanner>
-          <location>
-            <fractions>1/2</fractions>
-            </location>
-          <Spanner type="LetRing">
-            <prev>
-              <location>
-                <staves>1</staves>
-                <voices>-3</voices>
-                <fractions>-1/2</fractions>
-                </location>
-              </prev>
-            </Spanner>
-          <location>
-            <fractions>1/4</fractions>
-            </location>
-          <Spanner type="LetRing">
-            <prev>
-              <location>
-                <staves>1</staves>
-                <voices>-3</voices>
-                <fractions>-1/2</fractions>
-                </location>
-              </prev>
-            </Spanner>
-          <Spanner type="LetRing">
-            <prev>
-              <location>
-                <staves>1</staves>
-                <voices>-3</voices>
-                <fractions>-1/2</fractions>
-                </location>
-              </prev>
-            </Spanner>
-          </voice>
         </Measure>
       </Staff>
     <Staff id="2">
@@ -302,8 +256,6 @@
               </LetRing>
             <next>
               <location>
-                <staves>-1</staves>
-                <voices>3</voices>
                 <measures>1</measures>
                 </location>
               </next>
@@ -343,14 +295,19 @@
       <Measure>
         <voice>
           <Spanner type="LetRing">
+            <prev>
+              <location>
+                <measures>-1</measures>
+                </location>
+              </prev>
+            </Spanner>
+          <Spanner type="LetRing">
             <LetRing>
               <linked>
                 </linked>
               </LetRing>
             <next>
               <location>
-                <staves>-1</staves>
-                <voices>3</voices>
                 <fractions>1/2</fractions>
                 </location>
               </next>
@@ -375,8 +332,6 @@
               </LetRing>
             <next>
               <location>
-                <staves>-1</staves>
-                <voices>3</voices>
                 <fractions>1/2</fractions>
                 </location>
               </next>
@@ -395,14 +350,19 @@
               </Note>
             </Chord>
           <Spanner type="LetRing">
+            <prev>
+              <location>
+                <fractions>-1/2</fractions>
+                </location>
+              </prev>
+            </Spanner>
+          <Spanner type="LetRing">
             <LetRing>
               <linked>
                 </linked>
               </LetRing>
             <next>
               <location>
-                <staves>-1</staves>
-                <voices>3</voices>
                 <fractions>1/2</fractions>
                 </location>
               </next>
@@ -420,6 +380,13 @@
               <string>3</string>
               </Note>
             </Chord>
+          <Spanner type="LetRing">
+            <prev>
+              <location>
+                <fractions>-1/2</fractions>
+                </location>
+              </prev>
+            </Spanner>
           <Chord>
             <linked>
               </linked>
@@ -437,6 +404,13 @@
             <linked>
               </linked>
             </BarLine>
+          <Spanner type="LetRing">
+            <prev>
+              <location>
+                <fractions>-1/2</fractions>
+                </location>
+              </prev>
+            </Spanner>
           </voice>
         </Measure>
       </Staff>
