@@ -527,6 +527,18 @@ Chord* nextChordOnString(const Note* const start)
     return nullptr;
 }
 
+// get a SegmentType::ChordRest segment at tick f, where f may be in a next measure
+
+static Segment* getCrSegment(Measure* measure, const Fraction& f)
+{
+    for (auto m = measure; m; m = m->nextMeasure()) {
+        if (m->tick() <= f && f < (m->tick() + m->ticks())) {
+            return m->getSegment(SegmentType::ChordRest, f);
+        }
+    }
+    return nullptr;
+}
+
 // adapted copy of GPConverter::addContinuousSlideHammerOn()
 
 static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNote* const, Note*>& effectMap)
@@ -638,9 +650,9 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
                 _score->addElement(hammerOnPullOff);
                 hammerOnPullOffs[endNote] = hammerOnPullOff;
                 hammerOnInChord.insert(startChord);
-                //
+
                 Measure* m { startChord->measure() };
-                Segment* segment { m->getSegment(SegmentType::ChordRest, (startNote->tick() + endNote->tick()) / 2) };
+                Segment* segment { getCrSegment(m, (startNote->tick() + endNote->tick()) / 2) };
                 if (!segment) {
                     qDebug("error: no segment");
                     continue;
