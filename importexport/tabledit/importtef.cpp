@@ -495,6 +495,38 @@ void TablEdit::createContents(const MeasureHandler& measureHandler)
     }
 }
 
+// return the next chord (grace or regular) with a note on the same string as start
+
+Chord* nextChordOnString(const Note* const start)
+{
+    for (Segment* segment = start->chord()->segment()->next1(); segment; segment = segment->next1()) {
+        if (segment->isChordRestType()) {
+            const auto strack { VOICES * (start->track() / VOICES) };
+            const auto etrack { strack + VOICES };
+            for (auto track = strack; track < etrack; ++track) {
+                Element* el { segment->element(track) };
+                if (el && el->isChord()) {
+                    auto nextChord = toChord(el);
+                    if (!nextChord->graceNotesBefore().empty()) {
+                        const auto nextGraceChord { nextChord->graceNotesBefore().first() };
+                        for (auto note : nextGraceChord->notes()) {
+                            if (note->string() == start->string() /* && (note->harmonic() == start->harmonic()) */) {
+                                return nextGraceChord;
+                            }
+                        }
+                    }
+                    for (auto note : nextChord->notes()) {
+                        if (note->string() == start->string() /* && (note->harmonic() == start->harmonic()) */) {
+                            return nextChord;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
 // adapted copy of GPConverter::addContinuousSlideHammerOn()
 
 static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNote* const, Note*>& effectMap)
@@ -523,18 +555,7 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
                 nextCr = *(++it);
             }
         } else {
-            Segment* nextSegment = start->chord()->segment()->next1();
-            if (!nextSegment) {
-                return nullptr;
-            }
-            nextCr = nextSegment->nextChordRest(start->track());
-            if (!nextCr) {
-                return nullptr;
-            }
-
-            if (nextCr->isChord() && !toChord(nextCr)->graceNotes().empty()) {
-                nextCr = toChord(nextCr)->graceNotes().front();
-            }
+            nextCr = nextChordOnString(start);
         }
 
         if (!nextCr) {
@@ -551,7 +572,7 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
             }
         }
 
-        return nextChord->upNote();
+        return nullptr;
     };
 
     std::unordered_map<Note*, Slur*> hammerOnPullOffs;
@@ -605,7 +626,7 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
             QString hammerOnPullOffText = (tefNote->simpleEffect == 1 || (tefNote->complexEffect & 0xF0) == 0x10) ? "H" : "P";
 
             // MuseScore Evolution does not support hammer-on / pull-off as distinct types
-            // todo: approach by using slur plus staff text
+            // approach by using slur plus staff text
             if (hammerOnPullOffs.count(startNote) == 0) {
                 Slur* hammerOnPullOff = new Slur(_score);
                 hammerOnPullOff->setTrack(startNote->track());
