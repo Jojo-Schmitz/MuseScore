@@ -744,10 +744,15 @@ static void addArpeggio(const Note* const msNote)
     }
 
     Arpeggio* a = new Arpeggio(firstChord->score());
+#if 0
+    // No need to set track-based span:
+    // in MuseScore Evolution span is staff-based
+    // the TablEdit importer only generates single-staff parts
     int firstChordIdx { firstChord->track() };
     int lastChordIdx { allChords.at(allChords.size() - 1)->track() };
     int span { static_cast<int>(lastChordIdx - firstChordIdx + 1) };
     a->setSpan(span);
+#endif
     a->setArpeggioType(isDown(msNote) ? ArpeggioType::DOWN : ArpeggioType::NORMAL);
     firstChord->add(a);
 }
