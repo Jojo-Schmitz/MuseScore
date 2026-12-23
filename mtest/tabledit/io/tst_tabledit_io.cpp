@@ -44,6 +44,7 @@ private slots:
       void tefEffects_3() { tefReadTest("effects_3"); }
       void tefEffects_4() { tefReadTest("effects_4"); }
       void tefEffects_5() { tefReadTest("effects_5"); }
+      void tefEffects_HO_PO() { tefReadTest("effects_HO_PO"); }
       void tefEffects_HO_PO_Sl_xvoice() { tefReadTest("effects_HO_PO_Sl_xvoice"); }
       void tefEffects_HO_xmeasure() { tefReadTest("effects_HO_xmeasure"); }
       void tefEffects_Sl_HO_to_grace() { tefReadTest("effects_Sl_HO_to_grace"); }

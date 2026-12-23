@@ -587,14 +587,13 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
         return nullptr;
     };
 
-    std::unordered_map<Note*, Slur*> hammerOnPullOffs;
-    std::unordered_set<Chord*> hammerOnInChord;
     for (const auto& slide : effectMap) {
         const TefNote* const tefNote { slide.first };
         Note* startNote = slide.second;
-        //qDebug("has effect: tefNote %p simple %d complex %d startNote %p tick %s track %zu",
+        //qDebug("has effect: tefNote %p simple %d complex %d startNote %p tick %s track %d string %d fret %d",
         //     slide.first, tefNote->simpleEffect, tefNote->complexEffect,
-        //     startNote, qPrintable(startNote->tick().toString().toQString()), startNote->track());
+        //     startNote, qPrintable(startNote->tick().toString()),
+        //     startNote->track(), startNote->string(), startNote->fret());
         if (!(tefNote->effect() == EffectType::HAMMER_ON
               || tefNote->effect() == EffectType::PULL_OFF
               || tefNote->combinationEffect() == EffectType::HAMMER_ON
@@ -604,8 +603,13 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
         }
 
         Note* endNote = searchEndNote(startNote);
+        //qDebug("has effect: tefNote %p simple %d complex %d endNote %p tick %s track %d string %d fret %d",
+        //     slide.first, tefNote->simpleEffect, tefNote->complexEffect,
+        //     endNote, qPrintable(endNote->tick().toString()),
+        //     endNote->track(), endNote->string(), endNote->fret());
         if (!endNote || startNote->string() == -1 || startNote->fret() == endNote->fret()) {
-            //mistake in GP: such kind od slides shouldn't exist
+            // such kind of slides shouldn't exist
+            qDebug("invalid hammer-on pull-off or slide");
             continue;
         }
 
@@ -632,46 +636,33 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
         if (tefNote->effect() == EffectType::HAMMER_ON || tefNote->effect() == EffectType::PULL_OFF
             || tefNote->combinationEffect() == EffectType::HAMMER_ON || tefNote->combinationEffect() == EffectType::PULL_OFF) {
             Chord* startChord = startNote->chord();
-            if (hammerOnInChord.find(startChord) != hammerOnInChord.end()) {
-                continue;
-            }
             QString hammerOnPullOffText = (tefNote->simpleEffect == 1 || (tefNote->complexEffect & 0xF0) == 0x10) ? "H" : "P";
+
+            Slur* hammerOnPullOff = new Slur(_score);
+            qDebug("start slur %p", hammerOnPullOff);
+            hammerOnPullOff->setTrack(startNote->track());
+            hammerOnPullOff->setTrack2(endNote->track());
+            hammerOnPullOff->setTick(startNote->tick());
+            hammerOnPullOff->setTick2(endTick);
+            hammerOnPullOff->setStartElement(startChord);
+            hammerOnPullOff->setEndElement(endNote->chord());
+            _score->addElement(hammerOnPullOff);
 
             // MuseScore Evolution does not support hammer-on / pull-off as distinct types
             // approach by using slur plus staff text
-            if (hammerOnPullOffs.count(startNote) == 0) {
-                Slur* hammerOnPullOff = new Slur(_score);
-                hammerOnPullOff->setTrack(startNote->track());
-                hammerOnPullOff->setTrack2(endNote->track());
-                hammerOnPullOff->setTick(startNote->tick());
-                hammerOnPullOff->setTick2(endNote->tick());
-                hammerOnPullOff->setStartElement(startChord);
-                hammerOnPullOff->setEndElement(endNote->chord());
-                _score->addElement(hammerOnPullOff);
-                hammerOnPullOffs[endNote] = hammerOnPullOff;
-                hammerOnInChord.insert(startChord);
 
-                Measure* m { startChord->measure() };
-                Segment* segment { getCrSegment(m, (startNote->tick() + endNote->tick()) / 2) };
-                if (!segment) {
-                    qDebug("error: no segment");
-                    continue;
-                }
-
-                StaffText* staffText = new StaffText(_score);
-                QString text = QString(hammerOnPullOffText);
-                staffText->setPlainText(text);
-                staffText->setTrack(startNote->track());
-                segment->add(staffText);
-                //
-            } else {
-                Slur* hammerOnPullOff = hammerOnPullOffs[startNote];
-                hammerOnPullOff->setTick2(endTick);
-                hammerOnPullOff->setTrack2(endNote->track());
-                hammerOnPullOff->setEndElement(endNote->chord());
-                hammerOnPullOffs.erase(startNote);
-                hammerOnPullOffs[endNote] = hammerOnPullOff;
+            Measure* m { startChord->measure() };
+            Segment* segment { getCrSegment(m, (startNote->tick() + endNote->tick()) / 2) };
+            if (!segment) {
+                qDebug("error: no segment");
+                continue;
             }
+
+            StaffText* staffText = new StaffText(_score);
+            QString text = QString(hammerOnPullOffText);
+            staffText->setPlainText(text);
+            staffText->setTrack(startNote->track());
+            segment->add(staffText);
         }
     }
 }
