@@ -623,6 +623,7 @@ static void addContinuousSlideHammerOn(Score* _score, const std::map<const TefNo
             gl->setAnchor(Spanner::Anchor::NOTE);
             gl->setStartElement(startNote);
             gl->setTrack(track);
+            gl->setTrack2(endNote->track());
             gl->setTick(startTick);
             gl->setTick2(endNote->chord()->tick());
             gl->setEndElement(endNote);

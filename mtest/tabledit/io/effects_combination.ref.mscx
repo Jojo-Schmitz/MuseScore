@@ -111,7 +111,6 @@
             <Arpeggio>
               <linkedMain/>
               <subtype>0</subtype>
-              <span>2</span>
               </Arpeggio>
             </Chord>
           <BarLine>
@@ -268,7 +267,6 @@
             <Arpeggio>
               <linkedMain/>
               <subtype>0</subtype>
-              <span>2</span>
               </Arpeggio>
             </Chord>
           <BarLine>
@@ -318,7 +316,6 @@
               <linked>
                 </linked>
               <subtype>0</subtype>
-              <span>2</span>
               </Arpeggio>
             </Chord>
           <BarLine>
@@ -473,7 +470,6 @@
               <linked>
                 </linked>
               <subtype>0</subtype>
-              <span>2</span>
               </Arpeggio>
             </Chord>
           <BarLine>
