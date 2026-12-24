@@ -794,7 +794,8 @@ static void addSingleNoteEffects(Score* score, const std::map<const TefNote* con
             lr->setTick(msNote->tick());
             lr->setTick2(msNote->tick() + 2 * msNote->chord()->ticks());
             score->addSpanner(lr);
-        } else if (primary == EffectType::STACCATO) {
+        }
+        if (primary == EffectType::STACCATO) {
             Chord* chord { toChord(msNote->parent()) };
             Articulation* na = new Articulation(score);
             const SymId articSym { SymId::articStaccatoAbove };
