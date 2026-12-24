@@ -309,14 +309,20 @@ static Note* addNoteToChord(Chord* chord, const TefNote* tefNote, int stringOffs
 
 static void addGraceNotesToChord(Chord* chord, int pitch, int fret, int string, QColor color)
 {
-    TDuration durationType(TDuration::DurationType::V_INVALID);
-    const int ticks { 240 };
-    durationType.setVal(ticks);
-    Chord* cr = new Chord(chord->score());
-    cr->setTrack(chord->track());
-    cr->setNoteType(NoteType::APPOGGIATURA);
-    cr->setDurationType(TDuration::DurationType::V_EIGHTH);
-    cr->setTicks(durationType.fraction());
+    Chord* cr { nullptr };
+    if (chord->graceNotes().size() == 0) {
+        TDuration durationType(TDuration::DurationType::V_INVALID);
+        const int ticks { 240 };
+        durationType.setVal(ticks);
+        cr = new Chord(chord->score());
+        cr->setTrack(chord->track());
+        cr->setNoteType(NoteType::APPOGGIATURA);
+        cr->setDurationType(TDuration::DurationType::V_EIGHTH);
+        cr->setTicks(durationType.fraction());
+        chord->add(cr);
+    } else {
+        cr = chord->graceNotes().at(0);
+    }
     Note* note = new Note(chord->score());
     note->setTrack(chord->track());
     //xmlSetPitch(note, sao.s.toLatin1(), sao.a, sao.o);
@@ -326,7 +332,6 @@ static void addGraceNotesToChord(Chord* chord, int pitch, int fret, int string, 
     note->setString(string);
     note->setColor(color);
     cr->add(note);
-    chord->add(cr);
 }
 
 static Rest* addRest(Segment* segment, int track, TDuration tDuration, Fraction length, QColor color, bool visible = true)

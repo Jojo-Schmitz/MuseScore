@@ -53,6 +53,7 @@ private slots:
       void tefGaps_1() { tefReadTest("gaps_1"); }
       void tefGaps_2() { tefReadTest("gaps_2"); }
       void tefGrace_1() { tefReadTest("grace_1"); }
+      void tefGrace_chords() { tefReadTest("grace_chords"); }
       void tefGuitar() { tefReadTest("guitar"); }
       void tefGuitar_1_string() { tefReadTest("guitar_1_string"); }
       void tefGuitar_3_strings() { tefReadTest("guitar_3_strings"); }
