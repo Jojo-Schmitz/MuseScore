@@ -38,10 +38,22 @@ private slots:
       void tefChord_C_D() { tefReadTest("chord_C_D"); }
       void tefCmaj_alternatives() { tefReadTest("cmaj_alternatives"); }
       void tefDynamic() { tefReadTest("dynamic"); }
+      void tefEffect_arpeggio_like() { tefReadTest("effect_arpeggio_like"); }
+      void tefEffects_1() { tefReadTest("effects_1"); }
+      void tefEffects_2() { tefReadTest("effects_2"); }
+      void tefEffects_3() { tefReadTest("effects_3"); }
+      void tefEffects_4() { tefReadTest("effects_4"); }
+      void tefEffects_5() { tefReadTest("effects_5"); }
+      void tefEffects_HO_PO() { tefReadTest("effects_HO_PO"); }
+      void tefEffects_HO_PO_Sl_xvoice() { tefReadTest("effects_HO_PO_Sl_xvoice"); }
+      void tefEffects_HO_xmeasure() { tefReadTest("effects_HO_xmeasure"); }
+      void tefEffects_Sl_HO_to_grace() { tefReadTest("effects_Sl_HO_to_grace"); }
+      void tefEffects_combination() { tefReadTest("effects_combination"); }
       void tefFingerings_1() { tefReadTest("fingerings_1"); }
       void tefGaps_1() { tefReadTest("gaps_1"); }
       void tefGaps_2() { tefReadTest("gaps_2"); }
       void tefGrace_1() { tefReadTest("grace_1"); }
+      void tefGrace_chords() { tefReadTest("grace_chords"); }
       void tefGuitar() { tefReadTest("guitar"); }
       void tefGuitar_1_string() { tefReadTest("guitar_1_string"); }
       void tefGuitar_3_strings() { tefReadTest("guitar_3_strings"); }
