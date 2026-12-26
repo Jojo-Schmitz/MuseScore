@@ -773,7 +773,8 @@ class MuseScore : public QMainWindow, public MuseScoreCore {
       bool savePdf(Score* cs, QPrinter& printer);
 
 
-      MasterScore* readScore(const QString& name);
+      MasterScore* readScore(const QString& name, bool repairParts = true);
+      void restorePartSystemElements(MasterScore* score, const QString& name);
       NotesColors readNotesColors(const QString& filePath) const;
 
       bool saveAs(Score*, bool saveCopy = false);

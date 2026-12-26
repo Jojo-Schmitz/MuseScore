@@ -4468,8 +4468,9 @@ static bool processNonGui(const QStringList& argv)
       if (rawDiffMode || diffMode) {
             if (argv.size() != 2)
                   return false;
-            MasterScore* s1 = mscore->readScore(argv[0]);
-            MasterScore* s2 = mscore->readScore(argv[1]);
+            // Compare the files as they are, without repairing their parts.
+            MasterScore* s1 = mscore->readScore(argv[0], false);
+            MasterScore* s2 = mscore->readScore(argv[1], false);
             if (!s1 || !s2)
                   return false;
             ScoreDiff diff(s1, s2, /* textDiffOnly */ !diffMode);
