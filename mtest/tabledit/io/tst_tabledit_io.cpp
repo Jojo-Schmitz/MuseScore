@@ -35,6 +35,8 @@ private slots:
       // Currently failing tests are commented out and annotated with the failure reason
 
       void tefBass() { tefReadTest("bass"); }
+      void tefCapo_1() { tefReadTest("capo_1"); }
+      void tefCapo_2() { tefReadTest("capo_2"); }
       void tefChord_C_D() { tefReadTest("chord_C_D"); }
       void tefCmaj_alternatives() { tefReadTest("cmaj_alternatives"); }
       void tefDynamic() { tefReadTest("dynamic"); }
