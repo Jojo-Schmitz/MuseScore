@@ -399,7 +399,7 @@ Score* MuseScore::openScore(const QString& fn, bool switchTab, const bool consid
 
       askAboutApplyingEdwinIfNeed(fi.suffix().toLower());
 
-      MasterScore* score = readScore(fn);
+      MasterScore* score = readScore(fn, false);
       if (score) {
             if (!name.isEmpty())
                   score->masterScore()->fileInfo()->setFile(name);
@@ -422,6 +422,9 @@ Score* MuseScore::openScore(const QString& fn, bool switchTab, const bool consid
 
             migrator.migrateScore(score);
 
+            // After the migration, whose undo step would otherwise come after the repair's.
+            restorePartSystemElements(score, fn);
+
             score->updateCapo();
             score->update();
             score->styleChanged();
@@ -441,7 +444,7 @@ Score* MuseScore::openScore(const QString& fn, bool switchTab, const bool consid
 //   readScore
 //---------------------------------------------------------
 
-MasterScore* MuseScore::readScore(const QString& name)
+MasterScore* MuseScore::readScore(const QString& name, bool repairParts)
       {
       if (name.isEmpty())
             return 0;
@@ -491,7 +494,27 @@ MasterScore* MuseScore::readScore(const QString& name)
       if (score)
             addRecentScore(score);
 
+      if (score && repairParts)
+            restorePartSystemElements(score, name);
+
       return score;
+      }
+
+//---------------------------------------------------------
+//   restorePartSystemElements
+//    Restores system elements missing from the parts of a just-read score and reports how many were restored.
+//---------------------------------------------------------
+
+void MuseScore::restorePartSystemElements(MasterScore* score, const QString& name)
+      {
+      int restored = Excerpt::restoreSystemElements(score);
+      if (!restored)
+            return;
+      if (MScore::noGui)
+            fprintf(stderr, "Restored %d system element(s) missing from parts of <%s>\n", restored, qPrintable(name));
+      else
+            QMessageBox::information(this, tr("Restored system elements"),
+                                     tr("Restored %n system element(s) missing from parts of %1.", nullptr, restored).arg(QFileInfo(name).fileName()));
       }
 
 //---------------------------------------------------------

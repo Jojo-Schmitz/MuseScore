@@ -73,6 +73,7 @@ class Excerpt : public QObject {
       static void cloneStaff(Staff* ostaff, Staff* nstaff);
       static void cloneStaff2(Staff* ostaff, Staff* nstaff, const Fraction& stick, const Fraction& etick);
       static void processLinkedClone(Element* ne, Score* score, int strack);
+      static int restoreSystemElements(MasterScore* score);
       };
 
 }     // namespace Ms

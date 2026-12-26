@@ -457,6 +457,69 @@ void Excerpt::processLinkedClone(Element* ne, Score* score, int strack)
       }
 
 //---------------------------------------------------------
+//   restoreSystemElements
+//    Gives each part a linked copy, on its top staff, of every system element (such as a rehearsal mark or tempo text) of the
+//    score that the part has no copy of. Parts whose staves are in a different order from the score's can be missing them.
+//    A part that already has an element of the same type at that position is left alone, so nothing is duplicated.
+//    The additions form one undoable command, which marks the score as changed. Returns how many were added.
+//---------------------------------------------------------
+
+int Excerpt::restoreSystemElements(MasterScore* score)
+      {
+      QList<QPair<Element*, Score*>> missing;
+      for (Excerpt* ex : score->excerpts()) {
+            Score* partScore = ex->partScore();
+            if (!partScore)
+                  continue;
+            for (Segment* s = score->firstSegment(SegmentType::All); s; s = s->next1()) {
+                  for (Element* e : s->annotations()) {
+                        if (!e->systemFlag() || e->generated())
+                              continue;
+                        bool present = false;
+                        for (ScoreElement* le : e->linkList()) {
+                              if (le->score() == partScore) {
+                                    present = true;
+                                    break;
+                                    }
+                              }
+                        Measure* pm = present ? nullptr : partScore->tick2measure(s->measure()->tick());
+                        Segment* ps = pm ? pm->findSegment(s->segmentType(), s->tick()) : nullptr;
+                        if (ps) {
+                              for (Element* pe : ps->annotations()) {
+                                    if (pe->type() == e->type()) {
+                                          present = true;
+                                          break;
+                                          }
+                                    }
+                              }
+                        if (!present && pm)
+                              missing.append(qMakePair(e, partScore));
+                        }
+                  }
+            }
+      if (missing.isEmpty())
+            return 0;
+
+      score->startCmd();
+      for (const auto& m : qAsConst(missing)) {
+            Element* e = m.first;
+            Score* partScore = m.second;
+            Segment* s = toSegment(e->parent());
+            Measure* pm = partScore->tick2measure(s->measure()->tick());
+            Element* ne = e->linkedClone();
+            // Track 0 of the top staff, where Excerpt::cloneStaves and Score::undoAddElement put system elements in parts.
+            processLinkedClone(ne, partScore, 0);
+            if (ne->isFretDiagram() && toFretDiagram(ne)->harmony())
+                  processLinkedClone(toFretDiagram(ne)->harmony(), partScore, ne->track());
+            ne->setSelected(false);
+            ne->setParent(pm->undoGetSegment(s->segmentType(), s->tick()));
+            partScore->undo(new AddElement(ne));
+            }
+      score->endCmd();
+      return missing.size();
+      }
+
+//---------------------------------------------------------
 //   cloneStaves
 //---------------------------------------------------------
 
