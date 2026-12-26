@@ -519,9 +519,13 @@ void Excerpt::cloneStaves(Score* oscore, Score* score, const QList<int>& map, QM
                               for (Element* e : oseg->annotations()) {
                                     if (e->generated())
                                           continue;
-                                    if ((e->track() == srcTrack && strack != -1) || (e->systemFlag() && srcTrack == 0)) {
+                                    // Clone system elements once, in the srcTrack 0 pass, even when on another track (as MusicXML import puts them).
+                                    if ((e->track() == srcTrack && strack != -1 && !e->systemFlag()) || (e->systemFlag() && srcTrack == 0)) {
                                           Element* ne = e->linkedClone();
-                                          processLinkedClone(ne, score, strack);
+                                          // System elements belong on the part's top staff, wherever the score's top staff landed in it.
+                                          // Only the top staff's tracks are written with system elements, so anywhere else they are lost on save.
+                                          // Track 0 is also where Score::undoAddElement puts system elements added to a part later.
+                                          processLinkedClone(ne, score, e->systemFlag() ? 0 : strack);
                                           if (!ns)
                                                 ns = nm->getSegment(oseg->segmentType(), oseg->tick());
                                           ns->add(ne);
@@ -534,7 +538,7 @@ void Excerpt::cloneStaves(Score* oscore, Score* score, const QList<int>& map, QM
                                           else if (ne->isFretDiagram()) {
                                                 Harmony* h = toHarmony(toFretDiagram(ne)->harmony());
                                                 if (h) {
-                                                      processLinkedClone(h, score, strack);
+                                                      processLinkedClone(h, score, ne->track());
                                                       h->render();
                                                       }
                                                 }
