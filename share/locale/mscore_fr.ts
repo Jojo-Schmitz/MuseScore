@@ -5769,7 +5769,7 @@ Par défaut, elles seront palcées à droite et au même niveau. Cochez cette ca
 <context>
     <name>GreendotButton</name>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="6703"/>
+        <location filename="../../mscore/musescore.cpp" line="6704"/>
         <source>Record</source>
         <translation>Enregistrer</translation>
     </message>
@@ -11716,7 +11716,7 @@ Voulez vous ajouter %2 maintenant ?</translation>
     <message>
         <location filename="../../mscore/masterpalette.cpp" line="224"/>
         <location filename="../../mscore/masterpalette.cpp" line="267"/>
-        <location filename="../../mscore/musescore.cpp" line="7145"/>
+        <location filename="../../mscore/musescore.cpp" line="7146"/>
         <source>Symbols</source>
         <translation>Symboles</translation>
     </message>
@@ -13987,82 +13987,82 @@ Son : %5</translation>
     <name>Ms::MuseScore</name>
     <message>
         <location filename="../../mscore/exportaudio.cpp" line="343"/>
-        <location filename="../../mscore/musescore.cpp" line="8140"/>
+        <location filename="../../mscore/musescore.cpp" line="8141"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
         <location filename="../../mscore/exportaudio.cpp" line="344"/>
-        <location filename="../../mscore/musescore.cpp" line="8141"/>
+        <location filename="../../mscore/musescore.cpp" line="8142"/>
         <source>Exporting…</source>
         <translation>Exportation en cours…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8062"/>
-        <location filename="../../mscore/musescore.cpp" line="8074"/>
+        <location filename="../../mscore/musescore.cpp" line="8063"/>
+        <location filename="../../mscore/musescore.cpp" line="8075"/>
         <source>Error Opening LAME library</source>
         <translation>Erreur à l&apos;ouverture de la librairie LAME</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8063"/>
+        <location filename="../../mscore/musescore.cpp" line="8064"/>
         <source>Could not open MP3 encoding library!</source>
         <translation>Impossible d&apos;ouvrir la bibliothèque d&apos;encodage MP3 !</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8075"/>
+        <location filename="../../mscore/musescore.cpp" line="8076"/>
         <source>Not a valid or supported MP3 encoding library!</source>
         <translation>Impossible de trouver une bibliothèque d&apos;encodage MP3 valide et / ou prise en charge !</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8023"/>
-        <location filename="../../mscore/musescore.cpp" line="8099"/>
-        <location filename="../../mscore/musescore.cpp" line="8250"/>
+        <location filename="../../mscore/musescore.cpp" line="8024"/>
+        <location filename="../../mscore/musescore.cpp" line="8100"/>
+        <location filename="../../mscore/musescore.cpp" line="8251"/>
         <source>Encoding Error</source>
         <translation>Erreur d&apos;encodage</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5049"/>
+        <location filename="../../mscore/musescore.cpp" line="5050"/>
         <source>Insert mode</source>
         <translation>Mode d&apos;insertion</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5073"/>
+        <location filename="../../mscore/musescore.cpp" line="5074"/>
         <source>Drumset input mode</source>
         <translation>Mode de saisie du Set de batterie</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="6850"/>
+        <location filename="../../mscore/musescore.cpp" line="6851"/>
         <source>Invalid Command</source>
         <translation>Commande non valide</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="6851"/>
+        <location filename="../../mscore/musescore.cpp" line="6852"/>
         <source>Command %1 not valid in current state</source>
         <translation>Commande %1 non valide dans l&apos;état actuel</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="7840"/>
+        <location filename="../../mscore/musescore.cpp" line="7841"/>
         <source>Find / Go to:</source>
         <translation>Rechercher / Aller à :</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8100"/>
+        <location filename="../../mscore/musescore.cpp" line="8101"/>
         <source>Unable to initialize MP3 stream</source>
         <translation>Impossible d&apos;initialiser le flux MP3</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8024"/>
+        <location filename="../../mscore/musescore.cpp" line="8025"/>
         <source>Unable to open target file for writing</source>
         <translation>Impossible d&apos;ouvrir le fichier cible en écriture</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8251"/>
+        <location filename="../../mscore/musescore.cpp" line="8252"/>
         <source>Error %1 returned from MP3 encoder</source>
         <translation>Erreur %1 returned from MP3 encoder</translation>
     </message>
     <message>
         <location filename="../../mscore/file.cpp" line="252"/>
-        <location filename="../../mscore/musescore.cpp" line="5978"/>
+        <location filename="../../mscore/musescore.cpp" line="5979"/>
         <location filename="../../mscore/plugin/mscorePlugins.cpp" line="444"/>
         <source>MuseScore</source>
         <translation>MuseScore</translation>
@@ -14076,7 +14076,7 @@ avant de fermer ?</translation>
     </message>
     <message>
         <location filename="../../mscore/file.cpp" line="286"/>
-        <location filename="../../mscore/file.cpp" line="2580"/>
+        <location filename="../../mscore/file.cpp" line="2603"/>
         <source>All Supported Files</source>
         <translation>Tous les fichiers pris en charge</translation>
     </message>
@@ -14151,229 +14151,242 @@ avant de fermer ?</translation>
         <translation>Charger une partition</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="532"/>
-        <location filename="../../mscore/file.cpp" line="2450"/>
-        <location filename="../../mscore/file.cpp" line="2528"/>
+        <location filename="../../mscore/file.cpp" line="516"/>
+        <source>Restored system elements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../mscore/file.cpp" line="517"/>
+        <source>Restored %n system element(s) missing from parts of %1.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../mscore/file.cpp" line="555"/>
+        <location filename="../../mscore/file.cpp" line="2473"/>
+        <location filename="../../mscore/file.cpp" line="2551"/>
         <source>MuseScore 3 File</source>
         <translation>Fichier MuseScore 3</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="533"/>
-        <location filename="../../mscore/file.cpp" line="2451"/>
-        <location filename="../../mscore/file.cpp" line="2529"/>
+        <location filename="../../mscore/file.cpp" line="556"/>
+        <location filename="../../mscore/file.cpp" line="2474"/>
+        <location filename="../../mscore/file.cpp" line="2552"/>
         <source>Uncompressed MuseScore 3 File</source>
         <translation>Fichier MuseScore 3 non compressé</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="547"/>
+        <location filename="../../mscore/file.cpp" line="570"/>
         <source>Music Recognition MuseScore 3 File</source>
         <translation>Fichier de reconnaissance musicale MuseScore 3</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="560"/>
+        <location filename="../../mscore/file.cpp" line="583"/>
         <source>Save Score</source>
         <translation>Enregistrer la partition</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="568"/>
-        <location filename="../../mscore/file.cpp" line="575"/>
+        <location filename="../../mscore/file.cpp" line="591"/>
+        <location filename="../../mscore/file.cpp" line="598"/>
         <source>Save File</source>
         <translation>Enregistrer le fichier</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="602"/>
+        <location filename="../../mscore/file.cpp" line="625"/>
         <source>Untitled</source>
         <translation>Sans titre</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1242"/>
-        <location filename="../../mscore/file.cpp" line="1269"/>
-        <location filename="../../mscore/musescore.cpp" line="7307"/>
+        <location filename="../../mscore/file.cpp" line="1265"/>
+        <location filename="../../mscore/file.cpp" line="1292"/>
+        <location filename="../../mscore/musescore.cpp" line="7308"/>
         <source>Load Style</source>
         <translation>Charger un style</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1244"/>
+        <location filename="../../mscore/file.cpp" line="1267"/>
         <source>MuseScore Styles</source>
         <translation>Styles MuseScore</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1249"/>
-        <location filename="../../mscore/file.cpp" line="1286"/>
-        <location filename="../../mscore/file.cpp" line="1369"/>
-        <location filename="../../mscore/musescore.cpp" line="7298"/>
+        <location filename="../../mscore/file.cpp" line="1272"/>
+        <location filename="../../mscore/file.cpp" line="1309"/>
+        <location filename="../../mscore/file.cpp" line="1392"/>
+        <location filename="../../mscore/musescore.cpp" line="7299"/>
         <source>Save Style</source>
         <translation>Enregistrer le style</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1251"/>
-        <location filename="../../mscore/file.cpp" line="1270"/>
-        <location filename="../../mscore/file.cpp" line="1287"/>
+        <location filename="../../mscore/file.cpp" line="1274"/>
+        <location filename="../../mscore/file.cpp" line="1293"/>
+        <location filename="../../mscore/file.cpp" line="1310"/>
         <source>MuseScore Style File</source>
         <translation>Fichier de style MuseScore</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1311"/>
+        <location filename="../../mscore/file.cpp" line="1334"/>
         <source>Chord Symbols Style File</source>
         <translation>Fichier de style des symboles d&apos;accords</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1322"/>
-        <location filename="../../mscore/file.cpp" line="1350"/>
+        <location filename="../../mscore/file.cpp" line="1345"/>
+        <location filename="../../mscore/file.cpp" line="1373"/>
         <source>Load Chord Symbols Style</source>
         <translation>Charger le style des symboles d&apos;accord</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1329"/>
+        <location filename="../../mscore/file.cpp" line="1352"/>
         <source>Save Chord Symbols Style</source>
         <translation>Enregistrer le style des symboles d&apos;accord</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1393"/>
+        <location filename="../../mscore/file.cpp" line="1416"/>
         <source>PDF Scan File</source>
         <translation>Fichier PDF scanné</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1398"/>
-        <location filename="../../mscore/file.cpp" line="1409"/>
+        <location filename="../../mscore/file.cpp" line="1421"/>
+        <location filename="../../mscore/file.cpp" line="1432"/>
         <source>Choose PDF Scan</source>
         <translation>Choisir le scan PDF</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1439"/>
+        <location filename="../../mscore/file.cpp" line="1462"/>
         <source>Ogg Audio File</source>
         <translation>Fichier audio Ogg</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1444"/>
+        <location filename="../../mscore/file.cpp" line="1467"/>
         <source>Choose Audio File</source>
         <translation>Choisir un fichier son</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1455"/>
+        <location filename="../../mscore/file.cpp" line="1478"/>
         <source>Choose Ogg Audio File</source>
         <translation>Choisir le fichier Ogg Audio</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1485"/>
+        <location filename="../../mscore/file.cpp" line="1508"/>
         <source>Save Image</source>
         <translation>Enregistrer l&apos;image</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1577"/>
+        <location filename="../../mscore/file.cpp" line="1600"/>
         <source>Load Palette</source>
         <translation>Charger une palette</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1578"/>
-        <location filename="../../mscore/file.cpp" line="1582"/>
+        <location filename="../../mscore/file.cpp" line="1601"/>
+        <location filename="../../mscore/file.cpp" line="1605"/>
         <source>MuseScore Palette</source>
         <translation>Palette MuseScore</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1581"/>
+        <location filename="../../mscore/file.cpp" line="1604"/>
         <source>Save Palette</source>
         <translation>Enregistrer la palette</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1658"/>
+        <location filename="../../mscore/file.cpp" line="1681"/>
         <source>Load Plugin</source>
         <translation>Charger un plugin</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1659"/>
+        <location filename="../../mscore/file.cpp" line="1682"/>
         <source>MuseScore Plugin</source>
         <translation>Plugin MuseScore</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1662"/>
-        <location filename="../../mscore/file.cpp" line="1712"/>
+        <location filename="../../mscore/file.cpp" line="1685"/>
+        <location filename="../../mscore/file.cpp" line="1735"/>
         <source>Save Plugin</source>
         <translation>Enregistrer le plugin</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1663"/>
+        <location filename="../../mscore/file.cpp" line="1686"/>
         <source>MuseScore Plugin File</source>
         <translation>Fichier Plugin MuseScore</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1741"/>
+        <location filename="../../mscore/file.cpp" line="1764"/>
         <source>Load Drumset</source>
         <translation>Charger un set de batterie</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1742"/>
+        <location filename="../../mscore/file.cpp" line="1765"/>
         <source>MuseScore Drumset</source>
         <translation>Set de batterie MuseScore</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1745"/>
+        <location filename="../../mscore/file.cpp" line="1768"/>
         <source>Save Drumset</source>
         <translation>Enregistrer le set de batterie</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1746"/>
+        <location filename="../../mscore/file.cpp" line="1769"/>
         <source>MuseScore Drumset File</source>
         <translation>Fichier de Set de batterie MuseScore</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2584"/>
+        <location filename="../../mscore/file.cpp" line="2607"/>
         <source>Bitmap</source>
         <translation>Bitmap</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2585"/>
+        <location filename="../../mscore/file.cpp" line="2608"/>
         <source>TIFF</source>
         <translation>TIFF</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3509"/>
+        <location filename="../../mscore/file.cpp" line="3532"/>
         <source>Error: Saving scores online is disabled in this unstable prerelease version of MuseScore.</source>
         <translation>Erreur : L&apos;enregistrement en ligne des partitions est désactivé dans cette version de test de MuseScore.</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3518"/>
+        <location filename="../../mscore/file.cpp" line="3541"/>
         <source>Error: %1</source>
         <translation>Erreur : %1</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3537"/>
+        <location filename="../../mscore/file.cpp" line="3560"/>
         <source>Error: &apos;%1&apos; tag missing or malformed in %2</source>
         <translation>Erreur : Étiquette &apos;%1&apos; manquante ou mal formatée dans %2</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3543"/>
+        <location filename="../../mscore/file.cpp" line="3566"/>
         <source>Error: You are not the owner of the online score for %1</source>
         <translation>Erreur : Vous n&apos;êtes pas le propriétaire de la partition en ligne %1</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="3564"/>
+        <location filename="../../mscore/file.cpp" line="3587"/>
         <source>Uploaded score</source>
         <translation>Partition téléchargée</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2583"/>
+        <location filename="../../mscore/file.cpp" line="2606"/>
         <source>PNG Bitmap Graphic</source>
         <translation>Image PNG</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2581"/>
+        <location filename="../../mscore/file.cpp" line="2604"/>
         <source>Scalable Vector Graphics</source>
         <translation>Image vectorielle SVG</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2510"/>
-        <location filename="../../mscore/file.cpp" line="2556"/>
+        <location filename="../../mscore/file.cpp" line="2533"/>
+        <location filename="../../mscore/file.cpp" line="2579"/>
         <source>Cannot determine file type</source>
         <translation>Impossible de déterminer le type de fichier</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2896"/>
+        <location filename="../../mscore/file.cpp" line="2919"/>
         <source>Confirm Replace</source>
         <translation>Confirmer le remplacement</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2897"/>
+        <location filename="../../mscore/file.cpp" line="2920"/>
         <source>&quot;%1&quot; already exists.
 Do you want to replace it?
 </source>
@@ -14382,82 +14395,82 @@ Voulez-vous le remplacer ?
 </translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2899"/>
+        <location filename="../../mscore/file.cpp" line="2922"/>
         <source>Replace</source>
         <translation>Remplacer</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2900"/>
+        <location filename="../../mscore/file.cpp" line="2923"/>
         <source>Skip</source>
         <translation>Sauter</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2901"/>
+        <location filename="../../mscore/file.cpp" line="2924"/>
         <source>Replace All</source>
         <translation>Tout remplacer</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2902"/>
+        <location filename="../../mscore/file.cpp" line="2925"/>
         <source>Skip All</source>
         <translation>Sauter tout</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="1944"/>
-        <location filename="../../mscore/file.cpp" line="2453"/>
-        <location filename="../../mscore/file.cpp" line="2510"/>
+        <location filename="../../mscore/file.cpp" line="1967"/>
+        <location filename="../../mscore/file.cpp" line="2476"/>
+        <location filename="../../mscore/file.cpp" line="2533"/>
         <source>Save As</source>
         <translation>Enregistrer sous</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2025"/>
+        <location filename="../../mscore/file.cpp" line="2048"/>
         <source>MuseScore:</source>
         <translation>MuseScore :</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2025"/>
+        <location filename="../../mscore/file.cpp" line="2048"/>
         <source>Cannot write into %1</source>
         <translation>Impossible d&apos;écrire dans %1</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2452"/>
+        <location filename="../../mscore/file.cpp" line="2475"/>
         <source>Save a Copy</source>
         <translation>Enregistrer une copie</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2524"/>
-        <location filename="../../mscore/file.cpp" line="2530"/>
-        <location filename="../../mscore/file.cpp" line="2556"/>
+        <location filename="../../mscore/file.cpp" line="2547"/>
+        <location filename="../../mscore/file.cpp" line="2553"/>
+        <location filename="../../mscore/file.cpp" line="2579"/>
         <source>Save Selection</source>
         <translation>Enregistrer la sélection</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2524"/>
+        <location filename="../../mscore/file.cpp" line="2547"/>
         <source>Please select one or more measures</source>
         <translation>Veuillez sélectionner une ou plusieurs mesures</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2565"/>
+        <location filename="../../mscore/file.cpp" line="2588"/>
         <source>Save Selected</source>
         <translation>Enregistrer la sélection</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2578"/>
+        <location filename="../../mscore/file.cpp" line="2601"/>
         <source>Insert Image</source>
         <translation>Insérer une image</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2582"/>
+        <location filename="../../mscore/file.cpp" line="2605"/>
         <source>JPEG</source>
         <translation>JPEG</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2838"/>
+        <location filename="../../mscore/file.cpp" line="2861"/>
         <source>Images</source>
         <translation>Images</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2586"/>
-        <location filename="../../mscore/file.cpp" line="2838"/>
+        <location filename="../../mscore/file.cpp" line="2609"/>
+        <location filename="../../mscore/file.cpp" line="2861"/>
         <source>All</source>
         <translation>Tout</translation>
     </message>
@@ -14837,95 +14850,95 @@ La réinitialisation ne supprimera aucune des partitions de votre ordinateur.
         <translation>Tous les fichiers récents sont déjà ouverts</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="4765"/>
+        <location filename="../../mscore/musescore.cpp" line="4766"/>
         <source>System</source>
         <extracomment>The default language of the operating system. NOT a music system.</extracomment>
         <translation>Système</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="4773"/>
+        <location filename="../../mscore/musescore.cpp" line="4774"/>
         <source>Error reading language file %s at line %d column %d: %s
 </source>
         <translation>Erreur de lecture du fichier de langue %s à la ligne %d colonne %d : %s
 </translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5015"/>
+        <location filename="../../mscore/musescore.cpp" line="5016"/>
         <source>No score</source>
         <translation>Aucune partition</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5021"/>
+        <location filename="../../mscore/musescore.cpp" line="5022"/>
         <source>Normal mode</source>
         <translation>Mode normal</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5029"/>
+        <location filename="../../mscore/musescore.cpp" line="5030"/>
         <source>Repitch input mode</source>
         <translation>Saisie des hauteurs seules</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5034"/>
+        <location filename="../../mscore/musescore.cpp" line="5035"/>
         <source>Rhythm input mode</source>
         <translation>Saisie du rythme seul</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5039"/>
+        <location filename="../../mscore/musescore.cpp" line="5040"/>
         <source>Realtime (automatic) note input mode</source>
         <translation>Saisie temps réel (automatique)</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5044"/>
+        <location filename="../../mscore/musescore.cpp" line="5045"/>
         <source>Realtime (manual) note input mode</source>
         <translation>Saisie temps réel (manuel)</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5054"/>
+        <location filename="../../mscore/musescore.cpp" line="5055"/>
         <source>Steptime note input mode</source>
         <translation>Mode de saisie des notes Une à une</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5095"/>
+        <location filename="../../mscore/musescore.cpp" line="5096"/>
         <source>TAB input mode</source>
         <translation>Mode de saisie TAB</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5098"/>
+        <location filename="../../mscore/musescore.cpp" line="5099"/>
         <source>Edit mode</source>
         <translation>Mode édition</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5101"/>
+        <location filename="../../mscore/musescore.cpp" line="5102"/>
         <source>Text edit mode</source>
         <translation>Mode édition de texte</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5104"/>
+        <location filename="../../mscore/musescore.cpp" line="5105"/>
         <source>Lyrics edit mode</source>
         <translation>Mode édition des paroles</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5107"/>
+        <location filename="../../mscore/musescore.cpp" line="5108"/>
         <source>Chord symbol/figured bass edit mode</source>
         <translation>Mode édition des symboles d&apos;accords / basse chiffrée</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5110"/>
+        <location filename="../../mscore/musescore.cpp" line="5111"/>
         <source>Play</source>
         <translation>Lecture</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5113"/>
+        <location filename="../../mscore/musescore.cpp" line="5114"/>
         <source>Image capture mode</source>
         <translation>Mode de capture d&apos;image</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5117"/>
+        <location filename="../../mscore/musescore.cpp" line="5118"/>
         <source>Score locked</source>
         <translation>Partition verrouillée</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="5979"/>
+        <location filename="../../mscore/musescore.cpp" line="5980"/>
         <source>The previous session quit unexpectedly.
 
 Restore session?</source>
@@ -14935,92 +14948,92 @@ Restaurer la session ?</translation>
     </message>
     <message>
         <location filename="../../mscore/musescore.cpp" line="2603"/>
-        <location filename="../../mscore/musescore.cpp" line="6218"/>
+        <location filename="../../mscore/musescore.cpp" line="6219"/>
         <source>Piano Roll Editor</source>
         <translation>Éditeur Piano Roll</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="6795"/>
+        <location filename="../../mscore/musescore.cpp" line="6796"/>
         <source>Invalid selection. Cannot realize chord symbol</source>
         <translation>Sélection non valide. Impossible de créer l&apos;accord</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="6811"/>
+        <location filename="../../mscore/musescore.cpp" line="6812"/>
         <source>No chord symbol selected. Cannot realize chord symbol</source>
         <translation>Aucun accord sélectionné. Impossible de créer l&apos;accord</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="7308"/>
+        <location filename="../../mscore/musescore.cpp" line="7309"/>
         <source>MuseScore may not be able to load this style file: %1</source>
         <translation>MuseScore ne peut pas charger ce fichier de style : %1</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="7644"/>
+        <location filename="../../mscore/musescore.cpp" line="7645"/>
         <source>Warning</source>
         <translation>Attention</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="7645"/>
+        <location filename="../../mscore/musescore.cpp" line="7646"/>
         <source>Cannot create tuplet: Note value is too short</source>
         <translation>Impossible de créer une division irrégulière : la durée est trop courte</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9029"/>
+        <location filename="../../mscore/musescore.cpp" line="9030"/>
         <source>Initializing sequencer and audio driver…</source>
         <translation>Initialisation du synthétiseur et du pilote audio…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9038"/>
+        <location filename="../../mscore/musescore.cpp" line="9039"/>
         <source>Loading SoundFonts…</source>
         <translation>Chargement des SoundFonts…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9081"/>
+        <location filename="../../mscore/musescore.cpp" line="9082"/>
         <source>Initializing workspace…</source>
         <translation>Initialisation des Espaces de travail…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9085"/>
+        <location filename="../../mscore/musescore.cpp" line="9086"/>
         <source>Creating main window…</source>
         <translation>Création de la fenêtre principale…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9102"/>
+        <location filename="../../mscore/musescore.cpp" line="9103"/>
         <source>Reading translations…</source>
         <translation>Lecture des traductions…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9109"/>
+        <location filename="../../mscore/musescore.cpp" line="9110"/>
         <source>Initializing startup wizard…</source>
         <translation>Initialisation de l&apos;Assistant de démarrage…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9125"/>
+        <location filename="../../mscore/musescore.cpp" line="9126"/>
         <source>Initializing preferences…</source>
         <translation>Initialisation des Préférences…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9166"/>
+        <location filename="../../mscore/musescore.cpp" line="9167"/>
         <source>Initializing main window…</source>
         <translation>Initialisation de la fenêtre principale…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9190"/>
+        <location filename="../../mscore/musescore.cpp" line="9191"/>
         <source>Restoring session…</source>
         <translation>Restauration de la dernière session…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9224"/>
+        <location filename="../../mscore/musescore.cpp" line="9225"/>
         <source>Loading scores…</source>
         <translation>Chargement des partitions…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9235"/>
+        <location filename="../../mscore/musescore.cpp" line="9236"/>
         <source>Initializing start center…</source>
         <translation>Initialisation du Centre de démarrage…</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="9257"/>
+        <location filename="../../mscore/musescore.cpp" line="9258"/>
         <source>Initializing tours…</source>
         <translation>Initialisation des Visites guidées…</translation>
     </message>
@@ -15085,22 +15098,22 @@ Ce plugin nécessite une partition ouverte pour fonctionner.</translation>
 <context>
     <name>Ms::MuseScoreApplication</name>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8698"/>
+        <location filename="../../mscore/musescore.cpp" line="8699"/>
         <source>Must specify at least one score to save online.</source>
         <translation>Vous devez spécifier au moins une partition pour enregistrer en ligne.</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8759"/>
+        <location filename="../../mscore/musescore.cpp" line="8760"/>
         <source>--run-test-script is incompatible with --diff and --raw-diff</source>
         <translation>--run-test-script incompatible avec --diff et --raw-diff</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8794"/>
+        <location filename="../../mscore/musescore.cpp" line="8795"/>
         <source>Only two scores are needed for performing a comparison</source>
         <translation>Deux partitions seulement sont nécessaires pour effectuer une comparaison</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="8799"/>
+        <location filename="../../mscore/musescore.cpp" line="8800"/>
         <source>Please specify scripts to execute</source>
         <translation>Veuillez spécifier les scripts à exécuter</translation>
     </message>
@@ -18096,7 +18109,7 @@ veuillez choisir un nom différent :</translation>
     <message>
         <location filename="../../mscore/masterpalette.cpp" line="265"/>
         <location filename="../../mscore/menus.cpp" line="550"/>
-        <location filename="../../mscore/musescore.cpp" line="7141"/>
+        <location filename="../../mscore/musescore.cpp" line="7142"/>
         <source>Key Signatures</source>
         <translation>Armures</translation>
     </message>
@@ -18697,7 +18710,7 @@ veuillez choisir un nom différent :</translation>
     <message>
         <location filename="../../mscore/masterpalette.cpp" line="266"/>
         <location filename="../../mscore/menus.cpp" line="1778"/>
-        <location filename="../../mscore/musescore.cpp" line="7143"/>
+        <location filename="../../mscore/musescore.cpp" line="7144"/>
         <source>Time Signatures</source>
         <translation>Indications de mesure</translation>
     </message>
@@ -22239,39 +22252,39 @@ Allez sur le %1site de MuseScore%2 pour télécharger la dernière version.</tra
         <translation>Échec du chargement</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1397"/>
-        <location filename="../../libmscore/fret.cpp" line="1490"/>
+        <location filename="../../libmscore/fret.cpp" line="1398"/>
+        <location filename="../../libmscore/fret.cpp" line="1491"/>
         <source>with chord symbol %1</source>
         <translation>Avec le symbole d&apos;accord %1</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1397"/>
-        <location filename="../../libmscore/fret.cpp" line="1490"/>
+        <location filename="../../libmscore/fret.cpp" line="1398"/>
+        <location filename="../../libmscore/fret.cpp" line="1491"/>
         <source>without chord symbol</source>
         <translation>Sans symbole d&apos;accord</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1409"/>
+        <location filename="../../libmscore/fret.cpp" line="1410"/>
         <source>string %1</source>
         <translation>Corde %1</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1415"/>
+        <location filename="../../libmscore/fret.cpp" line="1416"/>
         <source>circle marker</source>
         <translation>Marque ronde</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1418"/>
+        <location filename="../../libmscore/fret.cpp" line="1419"/>
         <source>cross marker</source>
         <translation>Marque en croix</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1449"/>
+        <location filename="../../libmscore/fret.cpp" line="1450"/>
         <source>%1 and %2</source>
         <translation>%1 et %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../libmscore/fret.cpp" line="1456"/>
+        <location filename="../../libmscore/fret.cpp" line="1457"/>
         <source>%n dot(s) on fret(s) %1</source>
         <extracomment>Omit the &quot;%n &quot; for the singular translation (and the &quot;(s)&quot; too)</extracomment>
         <translation>
@@ -22280,37 +22293,37 @@ Allez sur le %1site de MuseScore%2 pour télécharger la dernière version.</tra
         </translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1467"/>
+        <location filename="../../libmscore/fret.cpp" line="1468"/>
         <source>fret %1</source>
         <translation>Frette %1</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1471"/>
+        <location filename="../../libmscore/fret.cpp" line="1472"/>
         <source>barré %1</source>
         <translation>Barré %1</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1474"/>
+        <location filename="../../libmscore/fret.cpp" line="1475"/>
         <source>beginning string %1</source>
         <translation>Corde de début %1</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1477"/>
+        <location filename="../../libmscore/fret.cpp" line="1478"/>
         <source>and ending string %1</source>
         <translation>Et corde de fin %1</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1479"/>
+        <location filename="../../libmscore/fret.cpp" line="1480"/>
         <source>partial barré %1 %2 %3</source>
         <translation>Barré partiel %1 %2 %3</translation>
     </message>
     <message>
-        <location filename="../../libmscore/fret.cpp" line="1488"/>
+        <location filename="../../libmscore/fret.cpp" line="1489"/>
         <source>no content</source>
         <translation>Aucun contenu</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../libmscore/fret.cpp" line="1493"/>
+        <location filename="../../libmscore/fret.cpp" line="1494"/>
         <source>%n string(s) total</source>
         <translation>
             <numerusform>%n corde en tout</numerusform>
@@ -22491,7 +22504,7 @@ Allez sur le %1site de MuseScore%2 pour télécharger la dernière version.</tra
         <location filename="../../importexport/capella/capella.cpp" line="2786"/>
         <location filename="../../importexport/midiimport/importmidi.cpp" line="1206"/>
         <location filename="../../mscore/instrdialog.cpp" line="166"/>
-        <location filename="../../mscore/musescore.cpp" line="4778"/>
+        <location filename="../../mscore/musescore.cpp" line="4779"/>
         <source>Quit</source>
         <translation>Quitter</translation>
     </message>
@@ -22501,34 +22514,34 @@ Allez sur le %1site de MuseScore%2 pour télécharger la dernière version.</tra
         <translation>Importer Capella</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2257"/>
+        <location filename="../../mscore/file.cpp" line="2280"/>
         <source>Install SoundFont</source>
         <translation>Installation de la SoundFont</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2258"/>
+        <location filename="../../mscore/file.cpp" line="2281"/>
         <source>Do you want to install the SoundFont %1?</source>
         <translation>Voulez-vous installer la SoundFont %1 ?</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2273"/>
+        <location filename="../../mscore/file.cpp" line="2296"/>
         <source>Overwrite?</source>
         <translation>Remplacer ?</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2274"/>
+        <location filename="../../mscore/file.cpp" line="2297"/>
         <source>%1 already exists.
 Do you want to overwrite it?</source>
         <translation>%1 existe déjà.
 Voulez-vous le remplacer ?</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2282"/>
+        <location filename="../../mscore/file.cpp" line="2305"/>
         <source>SoundFont installed</source>
         <translation>SoundFont installée</translation>
     </message>
     <message>
-        <location filename="../../mscore/file.cpp" line="2282"/>
+        <location filename="../../mscore/file.cpp" line="2305"/>
         <source>SoundFont installed. Please go to View &gt; Synthesizer to add it and View &gt; Mixer to choose an instrument sound.</source>
         <translation>SoundFont installée. Pour l&apos;ajouter : Affichage &gt; Synthétiseur et pour choisir un son d&apos;instrument : Affichage &gt; Mélangeur.</translation>
     </message>
@@ -22601,7 +22614,7 @@ Voulez-vous le remplacer ?</translation>
         <translation>Impossible d&apos;extraire les fichiers de l&apos;extension</translation>
     </message>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="4776"/>
+        <location filename="../../mscore/musescore.cpp" line="4777"/>
         <source>Load Languages Failed:</source>
         <translation>Échec lors du chargement des langues :</translation>
     </message>
@@ -22696,7 +22709,7 @@ Voulez-vous le remplacer ?</translation>
 <context>
     <name>RecordButton</name>
     <message>
-        <location filename="../../mscore/musescore.cpp" line="6692"/>
+        <location filename="../../mscore/musescore.cpp" line="6693"/>
         <source>Record</source>
         <translation>Enregistrer</translation>
     </message>
