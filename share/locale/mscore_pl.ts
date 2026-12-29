@@ -14154,15 +14154,15 @@ przed zamknięciem?</translation>
     <message>
         <location filename="../../mscore/file.cpp" line="516"/>
         <source>Restored system elements</source>
-        <translation type="unfinished"></translation>
+        <translation>Przywrócono elementy systemu</translation>
     </message>
     <message numerus="yes">
         <location filename="../../mscore/file.cpp" line="517"/>
         <source>Restored %n system element(s) missing from parts of %1.</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Przywrócono %n brakujący element systemu w partiach %1.</numerusform>
+            <numerusform>Przywrócono %n brakujące elementy systemu w partiach %1.</numerusform>
+            <numerusform>Przywrócono %n brakujących elementów systemu w partiach %1.</numerusform>
         </translation>
     </message>
     <message>
