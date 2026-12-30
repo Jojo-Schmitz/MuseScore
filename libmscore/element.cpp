@@ -697,7 +697,8 @@ bool Element::readProperties(XmlReader& e)
                   }
             else {
                   Staff* ls = s->links() ? toStaff(s->links()->mainElement()) : nullptr;
-                  bool linkedIsMaster = ls ? ls->score()->isMaster() : false;
+                  // The master score is read before any part links its staves, so an unlinked staff means the link is within this score.
+                  bool linkedIsMaster = ls ? ls->score()->isMaster() : score()->isMaster();
                   Location loc = e.location(true);
                   if (ls)
                         loc.setStaff(ls->idx());
