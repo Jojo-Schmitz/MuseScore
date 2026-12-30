@@ -670,47 +670,58 @@ void XmlReader::addLink(Staff* s, LinkedElements* link)
       if (!masterScore)
             staff = -staff - 1;
 
-      QList<QPair<LinkedElements*, Location>>& staffLinks = _staffLinkedElements[staff];
+      QList<StaffLinkedElement>& staffLinks = _staffLinkedElements[staff];
       if (!masterScore) {
             if (!staffLinks.empty()
-               && (link->mainElement()->score() != staffLinks.front().first->mainElement()->score())
+               && (link->mainElement()->score() != staffLinks.front().link->mainElement()->score())
                )
                   staffLinks.clear();
             }
 
       Location l = location(true);
-      _linksIndexer.assignLocalIndex(l);
-      staffLinks.push_back(qMakePair(link, l));
+      const int localIndex = _linksIndexer.assignLocalIndex(l);
+      staffLinks.push_back({ link, l, localIndex });
       }
 
 //---------------------------------------------------------
 //   getLink
 //---------------------------------------------------------
 
-LinkedElements* XmlReader::getLink(bool masterScore, const Location& l, int localIndexDiff)
+LinkedElements* XmlReader::getLink(bool masterScore, const Location& l, int localIndexDiff, ElementType type)
       {
       int staff = l.staff();
       if (!masterScore)
             staff = -staff - 1;
       const int localIndex = _linksIndexer.assignLocalIndex(l) + localIndexDiff;
-      QList<QPair<LinkedElements*, Location>>& staffLinks = _staffLinkedElements[staff];
+      QList<StaffLinkedElement>& staffLinks = _staffLinkedElements[staff];
 
-      if (!staffLinks.isEmpty() && staffLinks.constLast().second == l) {
+      if (!staffLinks.isEmpty() && staffLinks.constLast().location == l) {
             // This element potentially affects local index for "main"
             // elements that may go afterwards at the same tick, so
             // append it to staffLinks as well.
             staffLinks.push_back(staffLinks.constLast()); // nothing should reference exactly this local index, so it shouldn't matter what to append
             }
 
+      // A main element is first looked for by its position and the local index it was given there, which counts the linked elements
+      // read at that position in a row, main or not, just as they were counted when written. A position can be reached more than once:
+      // a multimeasure rest is written right after its first measure, so its end barline shares a position with the start of the
+      // measure after the rest. The first match of the requested type wins.
+      for (const StaffLinkedElement& sle : qAsConst(staffLinks)) {
+            if (sle.location == l && sle.localIndex == localIndex
+                && (type == ElementType::INVALID || sle.link->mainElement()->type() == type))
+                  return sle.link;
+            }
+
+      // Without such a match, count from the first element read at that position.
       for (int i = 0; i < staffLinks.size(); ++i) {
-            if (staffLinks[i].second == l) {
+            if (staffLinks[i].location == l) {
                   if (localIndex == 0)
-                        return staffLinks[i].first;
+                        return staffLinks[i].link;
                   i += localIndex;
                   if ((i < 0) || (i >= staffLinks.size()))
                         return nullptr;
-                  if (staffLinks[i].second == l)
-                        return staffLinks[i].first;
+                  if (staffLinks[i].location == l)
+                        return staffLinks[i].link;
                   return nullptr;
                   }
             }

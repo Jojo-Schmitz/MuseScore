@@ -725,7 +725,7 @@ bool Element::readProperties(XmlReader& e)
                         }
                   if (!locationRead)
                         mainLoc = loc;
-                  LinkedElements* link = e.getLink(linkedIsMaster, mainLoc, localIndexDiff);
+                  LinkedElements* link = e.getLink(linkedIsMaster, mainLoc, localIndexDiff, type());
                   if (link) {
                         ScoreElement* linked = link->mainElement();
                         if (linked->type() == type())
