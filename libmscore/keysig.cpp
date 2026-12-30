@@ -625,7 +625,11 @@ bool KeySig::setProperty(Pid propertyId, const QVariant& v)
                   if (generated())
                         return false;
                   setMode(KeyMode(v.toInt()));
-                  staff()->setKey(tick(), keySigEvent());
+                  if (parent() && parent()->isSegment()
+                      && toSegment(parent())->element(track()) == this) {
+                        if (Staff* s = staff())
+                              s->setKey(tick(), keySigEvent());
+                        }
                   break;
             default:
                   if (!Element::setProperty(propertyId, v))
@@ -695,4 +699,20 @@ QString KeySig::accessibleInfo() const
       return QString("%1: %2").arg(Element::accessibleInfo(), keySigType);
       }
 
+QString KeySig::subtypeName() const
+      {
+      if (isAtonal())
+            return qApp->translate("MuseScore", keyNames[15]);
+      else if (isCustom())
+            return QObject::tr("Custom");
+
+      const int keyInt = int(key());
+      if (keyInt < int(Key::MIN) || keyInt > int(Key::MAX))
+            return QString();
+
+      const int index = keyInt == 0 ? 14
+                      : keyInt < 0  ? (7 + keyInt) * 2 + 1
+                                    : (keyInt - 1) * 2;
+      return qApp->translate("MuseScore", keyNames[index]);
+      }
 }

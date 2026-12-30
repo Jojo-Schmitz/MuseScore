@@ -178,6 +178,8 @@ class Element : public Ms::PluginAPI::ScoreElement {
       API_PROPERTY_T( int,    z,             Z                         )
       API_PROPERTY( small,                   SMALL                     )
       API_PROPERTY( showCourtesy,            SHOW_COURTESY             )
+      // \since MuseScore 3.7
+      API_PROPERTY( keysig_mode,             KEYSIG_MODE               )
       API_PROPERTY( lineType,                LINE_TYPE                 )
       API_PROPERTY( line,                    LINE                      )
       API_PROPERTY( fixed,                   FIXED                     )

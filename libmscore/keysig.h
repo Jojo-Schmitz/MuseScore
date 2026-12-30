@@ -83,6 +83,8 @@ class KeySig final : public Element {
       Element* nextSegmentElement() override;
       Element* prevSegmentElement() override;
       QString accessibleInfo() const override;
+      int subtype() const override        { return int(key()) + 7; }
+      QString subtypeName() const override;
 
       SymId convertFromOldId(int val) const;
       };
