@@ -63,6 +63,17 @@ class LinksIndexer {
       };
 
 //---------------------------------------------------------
+//   StaffLinkedElement
+//    The main element of a link group read so far, with its position and the local index it was given there.
+//---------------------------------------------------------
+
+struct StaffLinkedElement {
+      LinkedElements* link;
+      Location location;
+      int localIndex;
+      };
+
+//---------------------------------------------------------
 //   XmlReader
 //---------------------------------------------------------
 
@@ -93,7 +104,7 @@ class XmlReader : public QXmlStreamReader {
       void htmlToString(int level, QString*);
       Interval _transpose;
       QMap<int, LinkedElements*> _elinks; // for reading old files (< 3.01)
-      QMap<int, QList<QPair<LinkedElements*, Location>>> _staffLinkedElements; // one list per staff
+      QMap<int, QList<StaffLinkedElement>> _staffLinkedElements; // one list per staff
       LinksIndexer _linksIndexer;
       QMultiMap<int, int> _tracks;
 
@@ -195,7 +206,7 @@ class XmlReader : public QXmlStreamReader {
       void setTransposeChromatic(int v) { _transpose.chromatic = v; }
       void setTransposeDiatonic(int v)  { _transpose.diatonic = v; }
 
-      LinkedElements* getLink(bool masterScore, const Location& l, int localIndexDiff);
+      LinkedElements* getLink(bool masterScore, const Location& l, int localIndexDiff, ElementType type = ElementType::INVALID);
       void addLink(Staff* staff, LinkedElements* link);
       QMap<int, LinkedElements*>& linkIds() { return _elinks;     }
       QMultiMap<int, int>& tracks()         { return _tracks;     }
@@ -208,7 +219,7 @@ class XmlReader : public QXmlStreamReader {
       QList<std::pair<Element*, QPointF>>& fixOffsets() { return  _fixOffsets; }
 
       // for reading old files (< 3.01)
-      QMap<int, QList<QPair<LinkedElements*, Location>>>& staffLinkedElements() { return _staffLinkedElements; }
+      QMap<int, QList<StaffLinkedElement>>& staffLinkedElements() { return _staffLinkedElements; }
       void setOffsetLines(qint64 val) { _offsetLines = val; }
       };
 
