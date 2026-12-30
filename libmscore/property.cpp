@@ -60,7 +60,7 @@ static constexpr PropertyMetaData propertyList[] = {
       { Pid::Z,                         P_TYPE::INT,            false, "z",                      DUMMY_QT_TRANSLATE_NOOP("propertyName", "z")                                             },
       { Pid::SMALL,                     P_TYPE::BOOL,           false, "small",                  DUMMY_QT_TRANSLATE_NOOP("propertyName", "small")                                         },
       { Pid::SHOW_COURTESY,             P_TYPE::BOOL,           false, "showCourtesySig",        DUMMY_QT_TRANSLATE_NOOP("propertyName", "show courtesy")                                 },
-      { Pid::KEYSIG_MODE,               P_TYPE::KEYMODE,        false, "keysig_mode",            DUMMY_QT_TRANSLATE_NOOP("propertyName", "show courtesy")                                 },
+      { Pid::KEYSIG_MODE,               P_TYPE::KEYMODE,        false, "keysig_mode",            DUMMY_QT_TRANSLATE_NOOP("propertyName", "key signature mode")                                 },
       { Pid::LINE_TYPE,                 P_TYPE::INT,            false, "lineType",               DUMMY_QT_TRANSLATE_NOOP("propertyName", "line type")                                     },
       { Pid::PITCH,                     P_TYPE::INT,            true,  "pitch",                  DUMMY_QT_TRANSLATE_NOOP("propertyName", "pitch")                                         },
 
