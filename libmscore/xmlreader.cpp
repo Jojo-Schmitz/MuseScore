@@ -666,8 +666,9 @@ void XmlReader::addLink(Staff* s, LinkedElements* link)
       {
       int staff = s->idx();
       const bool masterScore = s->score()->isMaster();
+      // Part staves get keys from -1 down, so a part's top staff never shares the master score's top staff key of 0.
       if (!masterScore)
-            staff *= -1;
+            staff = -staff - 1;
 
       QList<QPair<LinkedElements*, Location>>& staffLinks = _staffLinkedElements[staff];
       if (!masterScore) {
@@ -690,7 +691,7 @@ LinkedElements* XmlReader::getLink(bool masterScore, const Location& l, int loca
       {
       int staff = l.staff();
       if (!masterScore)
-            staff *= -1;
+            staff = -staff - 1;
       const int localIndex = _linksIndexer.assignLocalIndex(l) + localIndexDiff;
       QList<QPair<LinkedElements*, Location>>& staffLinks = _staffLinkedElements[staff];
 
