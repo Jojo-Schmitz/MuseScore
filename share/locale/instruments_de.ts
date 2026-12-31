@@ -6686,18 +6686,18 @@
         <location filename="../instruments/instrumentsxml.h" line="1653"/>
         <source>Vla.</source>
         <comment>Viola</comment>
-        <translation>Bra.</translation>
+        <translation>Vla.</translation>
     </message>
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1657"/>
         <source>Violas</source>
-        <translation>Bratschen</translation>
+        <translation>Violen</translation>
     </message>
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1658"/>
         <source>Vlas.</source>
         <comment>Violas</comment>
-        <translation>Bran.</translation>
+        <translation>Vlen.</translation>
     </message>
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1664"/>
@@ -7609,7 +7609,7 @@
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1652"/>
         <source>Viola</source>
-        <translation>Bratsche</translation>
+        <translation>Viola</translation>
     </message>
     <message>
         <location filename="../instruments/instrumentsxml.h" line="1663"/>
