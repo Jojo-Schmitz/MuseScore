@@ -8133,7 +8133,7 @@ Per Voreinstellung werden sie so platziert, dass ihre rechten Kanten auf gleiche
     <message>
         <location filename="../../mscore/inspector/inspector_image.ui" line="177"/>
         <source>Reset &apos;Lock aspect ratio&apos; value</source>
-        <translation>Wert für &apos;Seitenverhältnis fixieren&apos; zurücksetzen</translation>
+        <translation>Wert für &apos;Festes Seitenverhältnis&apos; zurücksetzen</translation>
     </message>
     <message>
         <location filename="../../mscore/inspector/inspector_image.ui" line="105"/>
@@ -11921,17 +11921,17 @@ N-Tole würde Taktgrenze überschreiten</translation>
     <message>
         <location filename="../../mscore/measuresdialog.ui" line="14"/>
         <source>Append Measures</source>
-        <translation>Takte anhängen</translation>
+        <translation>Takte anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/measuresdialog.ui" line="39"/>
         <source>Append empty measures</source>
-        <translation>Leere Takte anhängen</translation>
+        <translation>Leere Takte anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/measuresdialog.ui" line="54"/>
         <source>Number of measures to append:</source>
-        <translation>Anzahl der anzuhängenden Takte:</translation>
+        <translation>Anzahl der anzufügenden Takte:</translation>
     </message>
 </context>
 <context>
@@ -12345,9 +12345,9 @@ Suchen Sie %2Hilfe%3 für das Programm oder %4unterstützen%5 dessen Entwicklung
     </message>
     <message>
         <location filename="../../mscore/musescoredialogs.cpp" line="198"/>
-        <source>Copyright &amp;copy; 1999-2026 MuseScore Limited and others.
+        <source>Copyright &amp;copy; 1999-2027 MuseScore Limited and others.
 Published under the %1GNU General Public License version 2%2.</source>
-        <translation>Urheberrecht &amp;copy; 1999-2026 MuseScore Limited und Andere.
+        <translation>Urheberrecht &amp;copy; 1999-2027 MuseScore Limited und Andere.
 Veröffentlicht unter der %1GNU General Public License Version 2%2.</translation>
     </message>
 </context>
@@ -14936,7 +14936,7 @@ Sind Sie sicher, dass Sie weiter machen wollen?</translation>
     <message>
         <location filename="../../mscore/musescore.cpp" line="5118"/>
         <source>Score locked</source>
-        <translation>Partitur verriegelt</translation>
+        <translation>Partitur gesperrt</translation>
     </message>
     <message>
         <location filename="../../mscore/musescore.cpp" line="5980"/>
@@ -26457,22 +26457,22 @@ grafischen Oberfläche</translation>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1403"/>
         <source>Append One Measure</source>
-        <translation>Einen Takt anhängen</translation>
+        <translation>Einen Takt anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1404"/>
         <source>Append one measure</source>
-        <translation>Einen Takt anhängen</translation>
+        <translation>Einen Takt anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1410"/>
         <source>Append Measures…</source>
-        <translation>Takte anhängen…</translation>
+        <translation>Takte anfügen…</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1411"/>
         <source>Append measures</source>
-        <translation>Takte anhängen</translation>
+        <translation>Takte anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1417"/>
@@ -26517,12 +26517,12 @@ grafischen Oberfläche</translation>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1451"/>
         <source>Append Text Frame</source>
-        <translation>Textrahmen anhängen</translation>
+        <translation>Textrahmen anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1452"/>
         <source>Append text frame</source>
-        <translation>Textrahmen anhängen</translation>
+        <translation>Textrahmen anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1458"/>
@@ -26547,22 +26547,22 @@ grafischen Oberfläche</translation>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1476"/>
         <source>Append Horizontal Frame</source>
-        <translation>Horizontalen Rahmen anhängen</translation>
+        <translation>Horizontalen Rahmen anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1477"/>
         <source>Append horizontal frame</source>
-        <translation>Horizontalen Rahmen anhängen</translation>
+        <translation>Horizontalen Rahmen anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1483"/>
         <source>Append Vertical Frame</source>
-        <translation>Vertikalen Rahmen anhängen</translation>
+        <translation>Vertikalen Rahmen anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1484"/>
         <source>Append vertical frame</source>
-        <translation>Vertikalen Rahmen anhängen</translation>
+        <translation>Vertikalen Rahmen anfügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="1490"/>
@@ -28205,12 +28205,12 @@ grafischen Oberfläche</translation>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="2299"/>
         <source>Tempo Marking</source>
-        <translation>Tempotext</translation>
+        <translation>Tempoangabe</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="2300"/>
         <source>Add tempo marking</source>
-        <translation>Tempotext hinzufügen</translation>
+        <translation>Tempoagabe hinzufügen</translation>
     </message>
     <message>
         <location filename="../../mscore/shortcut.cpp" line="2310"/>
@@ -31272,7 +31272,7 @@ grafischen Oberfläche</translation>
     <message>
         <location filename="../../libmscore/clef.cpp" line="48"/>
         <source>Alto clef</source>
-        <translation>Bratschenschlüssel (Altschlüssel)</translation>
+        <translation>Violaschlüssel (Altschlüssel)</translation>
     </message>
     <message>
         <location filename="../../libmscore/clef.cpp" line="49"/>
